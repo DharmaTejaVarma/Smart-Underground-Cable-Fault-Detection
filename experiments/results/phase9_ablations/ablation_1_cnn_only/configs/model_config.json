@@ -1,0 +1,43 @@
+{
+  "architecture": "multitask_1d_cnn_bilstm_se",
+  "device": "auto",
+  "input_layout": "btc",
+  "input_channels": 6,
+  "sequence_length": 2048,
+  "num_fault_classes": 6,
+  "cable_length_km": 10.0,
+  "use_cnn": true,
+  "use_bilstm": false,
+  "use_se_attention": false,
+  "use_auxiliary_heads": true,
+  "cnn_channels": [
+    32,
+    64,
+    128
+  ],
+  "cnn_kernel_sizes": [
+    7,
+    5,
+    3
+  ],
+  "cnn_pool_size": 4,
+  "use_physics_channels": true,
+  "cnn_pooling_mode": "multi_segment",
+  "use_spectral_summary": true,
+  "sampling_rate_hz": 50000.0,
+  "bilstm_hidden_dim": 64,
+  "bilstm_num_layers": 2,
+  "bilstm_normalize_input": false,
+  "bilstm_input_projection_dim": 48,
+  "bilstm_pooling": "multi_segment",
+  "bilstm_downsample_stride": 16,
+  "se_reduction_ratio": 8,
+  "fusion_dim": 256,
+  "head_hidden_dim": 128,
+  "dropout_rate": 0.15,
+  "classification_loss_weight": 2.5,
+  "localization_loss_weight": 2.0,
+  "high_r_loss_weight": 0.75,
+  "health_loss_weight": 0.75,
+  "distance_loss_type": "smooth_l1"
+}

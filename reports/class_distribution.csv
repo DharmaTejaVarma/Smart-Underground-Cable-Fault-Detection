@@ -1,0 +1,7 @@
+class_index,operating_class,existing_pre_completion,imported_quarantined_prototype,generated_high_r_completion,active_raw_accepted,active_rejected,processed_train,processed_validation,processed_test
+0,HEALTHY,1200,1200,0,1200,0,840,177,186
+1,LG,1200,1200,0,1200,0,840,180,182
+2,LL,1200,1200,0,1200,0,840,180,180
+3,LLG,1200,1200,0,1200,0,840,180,180
+4,LLL,1200,1200,0,1200,0,840,180,184
+5,HIGH_R,600,1200,600,1200,0,840,184,180

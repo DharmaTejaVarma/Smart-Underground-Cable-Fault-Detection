@@ -1,0 +1,651 @@
+{
+  "experiment_name": "exp_sym_focal15_loc20",
+  "dataset_name": "cable_fault_dataset",
+  "dataset_version": "v1.0.0",
+  "waveform_source": "raw",
+  "device_used": "cpu",
+  "split_sizes": {
+    "train": 5379,
+    "val": 1094,
+    "test": 727
+  },
+  "split_signature_sha256": "4df31c17cf604d30e40fc5683005d45aa6d8060cad8399665a0099afa297cb72",
+  "epochs_configured": 16,
+  "epochs_completed": 16,
+  "best_epoch": 16,
+  "stopped_early": false,
+  "cancelled": false,
+  "monitor_metric": "val_total_loss",
+  "best_monitored_score": 3.157829,
+  "model_parameters": {
+    "total_parameters": 574937,
+    "trainable_parameters": 574937,
+    "non_trainable_parameters": 0,
+    "breakdown": {
+      "cnn_branch": {
+        "total_parameters": 133568,
+        "trainable_parameters": 133568,
+        "non_trainable_parameters": 0
+      },
+      "bilstm_branch": {
+        "total_parameters": 224624,
+        "trainable_parameters": 224624,
+        "non_trainable_parameters": 0
+      },
+      "feature_fusion_total": {
+        "total_parameters": 82976,
+        "trainable_parameters": 82976,
+        "non_trainable_parameters": 0
+      },
+      "se_attention": {
+        "total_parameters": 16672,
+        "trainable_parameters": 16672,
+        "non_trainable_parameters": 0
+      },
+      "fusion_projection_only": 66304,
+      "fault_classifier_head": {
+        "total_parameters": 33926,
+        "trainable_parameters": 33926,
+        "non_trainable_parameters": 0
+      },
+      "distance_regressor_head": {
+        "total_parameters": 33281,
+        "trainable_parameters": 33281,
+        "non_trainable_parameters": 0
+      },
+      "high_r_head": {
+        "total_parameters": 33281,
+        "trainable_parameters": 33281,
+        "non_trainable_parameters": 0
+      },
+      "cable_health_head": {
+        "total_parameters": 33281,
+        "trainable_parameters": 33281,
+        "non_trainable_parameters": 0
+      }
+    }
+  },
+  "optuna_tuning": null,
+  "validation_evaluation": {
+    "model_name": "exp_sym_focal15_loc20",
+    "split_name": "val",
+    "num_samples": 1094,
+    "loss_metrics": {
+      "total_loss": 3.157829,
+      "fault_class_loss": 0.067577,
+      "distance_loss": 1.423469,
+      "high_r_loss": 0.127374,
+      "cable_health_loss": 0.06189,
+      "num_samples": 1094.0,
+      "num_fault_samples": 906.0,
+      "num_healthy_samples": 188.0
+    },
+    "classification": {
+      "model_name": "exp_sym_focal15_loc20",
+      "split_name": "val",
+      "num_samples": 1094,
+      "accuracy": 0.941499,
+      "balanced_accuracy": 0.940851,
+      "macro_precision": 0.948836,
+      "macro_recall": 0.940851,
+      "macro_f1": 0.940493,
+      "weighted_f1": 0.940882,
+      "class_labels": [
+        "HEALTHY",
+        "LG",
+        "LL",
+        "LLG",
+        "LLL",
+        "HIGH_R"
+      ],
+      "confusion_matrix": [
+        [
+          184,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          179,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          181,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          138,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          184,
+          0
+        ],
+        [
+          12,
+          3,
+          0,
+          0,
+          0,
+          164
+        ]
+      ],
+      "per_class_metrics": {
+        "HEALTHY": {
+          "precision": 0.938776,
+          "recall": 0.978723,
+          "f1_score": 0.958333,
+          "support": 188.0
+        },
+        "LG": {
+          "precision": 0.983516,
+          "recall": 0.983516,
+          "f1_score": 0.983516,
+          "support": 182.0
+        },
+        "LL": {
+          "precision": 0.811659,
+          "recall": 1.0,
+          "f1_score": 0.89604,
+          "support": 181.0
+        },
+        "LLG": {
+          "precision": 1.0,
+          "recall": 0.766667,
+          "f1_score": 0.867925,
+          "support": 180.0
+        },
+        "LLL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 184.0
+        },
+        "HIGH_R": {
+          "precision": 0.959064,
+          "recall": 0.916201,
+          "f1_score": 0.937143,
+          "support": 179.0
+        }
+      }
+    },
+    "localization_oracle_masked": {
+      "model_name": "exp_sym_focal15_loc20",
+      "split_name": "val",
+      "num_total_samples": 1094,
+      "num_faulted_samples": 906,
+      "num_healthy_excluded": 188,
+      "healthy_handling_policy": "Healthy samples excluded from distance loss during training and oracle-masked in localization evaluation.",
+      "mae_km": 1.606541,
+      "rmse_km": 2.14505,
+      "median_abs_error_km": 1.132858,
+      "max_error_km": 6.216262,
+      "mape_pct": 115.1892,
+      "r2_score": 0.36731,
+      "per_fault_class_mae_km": {
+        "LG": 1.583419,
+        "LL": 1.601228,
+        "LLG": 1.282387,
+        "LLL": 1.202227,
+        "HIGH_R": 2.376997
+      }
+    },
+    "localization_end_to_end": {
+      "num_true_faults": 906,
+      "num_detected_faults": 894,
+      "missed_fault_count": 12,
+      "false_alarm_on_healthy_count": 4,
+      "healthy_vs_fault_detection_accuracy": 0.985375,
+      "regression_metrics": {
+        "model_name": "exp_sym_focal15_loc20_end_to_end",
+        "split_name": "val",
+        "num_total_samples": 894,
+        "num_faulted_samples": 894,
+        "num_healthy_excluded": 0,
+        "healthy_handling_policy": "Evaluated on true faults that were also detected as faults.",
+        "mae_km": 1.595171,
+        "rmse_km": 2.136046,
+        "median_abs_error_km": 1.108059,
+        "max_error_km": 6.216262,
+        "mape_pct": 115.3848,
+        "r2_score": 0.367297,
+        "per_fault_class_mae_km": {
+          "LG": 1.583419,
+          "LL": 1.601228,
+          "LLG": 1.282387,
+          "LLL": 1.202227,
+          "HIGH_R": 2.371491
+        }
+      }
+    },
+    "high_r_detection": {
+      "head_name": "high_r_detection",
+      "split_name": "val",
+      "positive_label": "HIGH_R",
+      "num_samples": 1094,
+      "num_positive_true": 179,
+      "num_positive_pred": 198,
+      "accuracy": 0.968007,
+      "precision": 0.863636,
+      "recall": 0.955307,
+      "f1_score": 0.907162,
+      "confusion_matrix_2x2": [
+        [
+          888,
+          27
+        ],
+        [
+          8,
+          171
+        ]
+      ],
+      "roc_auc": 0.995061
+    },
+    "cable_health_classification": {
+      "head_name": "cable_health_classification",
+      "split_name": "val",
+      "positive_label": "HEALTHY",
+      "num_samples": 1094,
+      "num_positive_true": 188,
+      "num_positive_pred": 200,
+      "accuracy": 0.987203,
+      "precision": 0.935,
+      "recall": 0.994681,
+      "f1_score": 0.963918,
+      "confusion_matrix_2x2": [
+        [
+          893,
+          13
+        ],
+        [
+          1,
+          187
+        ]
+      ],
+      "roc_auc": 0.997417
+    },
+    "cable_fault_detection": {
+      "head_name": "cable_fault_detection",
+      "split_name": "val",
+      "positive_label": "FAULTED",
+      "num_samples": 1094,
+      "num_positive_true": 906,
+      "num_positive_pred": 894,
+      "accuracy": 0.987203,
+      "precision": 0.998881,
+      "recall": 0.985651,
+      "f1_score": 0.992222,
+      "confusion_matrix_2x2": [
+        [
+          187,
+          1
+        ],
+        [
+          13,
+          893
+        ]
+      ],
+      "roc_auc": 0.997417
+    }
+  },
+  "test_evaluation": null,
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.0022,
+      "train_total_loss": 8.128141,
+      "train_fault_class_loss": 1.008741,
+      "train_distance_loss": 2.399903,
+      "train_high_r_loss": 0.686287,
+      "train_cable_health_loss": 0.399951,
+      "val_total_loss": 6.605866,
+      "val_fault_class_loss": 0.79459,
+      "val_distance_loss": 2.096868,
+      "val_high_r_loss": 0.412586,
+      "val_cable_health_loss": 0.154956,
+      "val_accuracy": 0.461609,
+      "val_macro_f1": 0.365916,
+      "val_distance_mae_km": 2.292171,
+      "val_high_r_f1": 0.724374,
+      "val_cable_health_f1": 0.894737,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.00217887,
+      "train_total_loss": 6.379936,
+      "train_fault_class_loss": 0.624948,
+      "train_distance_loss": 2.238357,
+      "train_high_r_loss": 0.338872,
+      "train_cable_health_loss": 0.117611,
+      "val_total_loss": 5.380072,
+      "val_fault_class_loss": 0.462647,
+      "val_distance_loss": 1.994221,
+      "val_high_r_loss": 0.193934,
+      "val_cable_health_loss": 0.119415,
+      "val_accuracy": 0.633455,
+      "val_macro_f1": 0.587182,
+      "val_distance_mae_km": 2.187074,
+      "val_high_r_f1": 0.889503,
+      "val_cable_health_f1": 0.935733,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.00211631,
+      "train_total_loss": 5.066258,
+      "train_fault_class_loss": 0.276639,
+      "train_distance_loss": 2.067908,
+      "train_high_r_loss": 0.200661,
+      "train_cable_health_loss": 0.118494,
+      "val_total_loss": 4.983902,
+      "val_fault_class_loss": 0.391509,
+      "val_distance_loss": 1.893912,
+      "val_high_r_loss": 0.19342,
+      "val_cable_health_loss": 0.096322,
+      "val_accuracy": 0.739488,
+      "val_macro_f1": 0.713298,
+      "val_distance_mae_km": 2.084801,
+      "val_high_r_f1": 0.882834,
+      "val_cable_health_f1": 0.944444,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0020147,
+      "train_total_loss": 4.577305,
+      "train_fault_class_loss": 0.171521,
+      "train_distance_loss": 1.969856,
+      "train_high_r_loss": 0.173292,
+      "train_cable_health_loss": 0.102006,
+      "val_total_loss": 4.612876,
+      "val_fault_class_loss": 0.173117,
+      "val_distance_loss": 1.892269,
+      "val_high_r_loss": 0.215894,
+      "val_cable_health_loss": 0.311498,
+      "val_accuracy": 0.825411,
+      "val_macro_f1": 0.824065,
+      "val_distance_mae_km": 2.082796,
+      "val_high_r_f1": 0.834171,
+      "val_cable_health_f1": 0.828829,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.00187796,
+      "train_total_loss": 4.425718,
+      "train_fault_class_loss": 0.12738,
+      "train_distance_loss": 1.958341,
+      "train_high_r_loss": 0.156087,
+      "train_cable_health_loss": 0.092352,
+      "val_total_loss": 4.251212,
+      "val_fault_class_loss": 0.183388,
+      "val_distance_loss": 1.809826,
+      "val_high_r_loss": 0.151492,
+      "val_cable_health_loss": 0.079295,
+      "val_accuracy": 0.85649,
+      "val_macro_f1": 0.850964,
+      "val_distance_mae_km": 1.997523,
+      "val_high_r_f1": 0.931034,
+      "val_cable_health_f1": 0.951654,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.00171135,
+      "train_total_loss": 4.328568,
+      "train_fault_class_loss": 0.124835,
+      "train_distance_loss": 1.91121,
+      "train_high_r_loss": 0.166883,
+      "train_cable_health_loss": 0.094,
+      "val_total_loss": 4.10401,
+      "val_fault_class_loss": 0.098937,
+      "val_distance_loss": 1.830057,
+      "val_high_r_loss": 0.157499,
+      "val_cable_health_loss": 0.104572,
+      "val_accuracy": 0.907678,
+      "val_macro_f1": 0.905862,
+      "val_distance_mae_km": 2.018186,
+      "val_high_r_f1": 0.857855,
+      "val_cable_health_f1": 0.955844,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00152126,
+      "train_total_loss": 4.174593,
+      "train_fault_class_loss": 0.093339,
+      "train_distance_loss": 1.893774,
+      "train_high_r_loss": 0.129759,
+      "train_cable_health_loss": 0.07711,
+      "val_total_loss": 3.954901,
+      "val_fault_class_loss": 0.113291,
+      "val_distance_loss": 1.753253,
+      "val_high_r_loss": 0.140019,
+      "val_cable_health_loss": 0.080204,
+      "val_accuracy": 0.908592,
+      "val_macro_f1": 0.905384,
+      "val_distance_mae_km": 1.941954,
+      "val_high_r_f1": 0.883721,
+      "val_cable_health_f1": 0.958974,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.001315,
+      "train_total_loss": 4.013468,
+      "train_fault_class_loss": 0.086658,
+      "train_distance_loss": 1.821342,
+      "train_high_r_loss": 0.12551,
+      "train_cable_health_loss": 0.07855,
+      "val_total_loss": 4.041631,
+      "val_fault_class_loss": 0.066508,
+      "val_distance_loss": 1.860677,
+      "val_high_r_loss": 0.135851,
+      "val_cable_health_loss": 0.069494,
+      "val_accuracy": 0.946069,
+      "val_macro_f1": 0.945342,
+      "val_distance_mae_km": 2.053652,
+      "val_high_r_f1": 0.932203,
+      "val_cable_health_f1": 0.951654,
+      "is_best_epoch": false
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.0011005,
+      "train_total_loss": 3.92741,
+      "train_fault_class_loss": 0.080498,
+      "train_distance_loss": 1.794366,
+      "train_high_r_loss": 0.117427,
+      "train_cable_health_loss": 0.069856,
+      "val_total_loss": 4.070397,
+      "val_fault_class_loss": 0.095463,
+      "val_distance_loss": 1.832461,
+      "val_high_r_loss": 0.145946,
+      "val_cable_health_loss": 0.076479,
+      "val_accuracy": 0.916819,
+      "val_macro_f1": 0.913926,
+      "val_distance_mae_km": 2.024054,
+      "val_high_r_f1": 0.924791,
+      "val_cable_health_f1": 0.951654,
+      "is_best_epoch": false
+    },
+    {
+      "epoch": 10,
+      "learning_rate": 0.000886,
+      "train_total_loss": 3.784554,
+      "train_fault_class_loss": 0.080454,
+      "train_distance_loss": 1.729426,
+      "train_high_r_loss": 0.106952,
+      "train_cable_health_loss": 0.06412,
+      "val_total_loss": 3.437598,
+      "val_fault_class_loss": 0.089687,
+      "val_distance_loss": 1.528435,
+      "val_high_r_loss": 0.136289,
+      "val_cable_health_loss": 0.072389,
+      "val_accuracy": 0.914077,
+      "val_macro_f1": 0.910398,
+      "val_distance_mae_km": 1.715282,
+      "val_high_r_f1": 0.939828,
+      "val_cable_health_f1": 0.954082,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 11,
+      "learning_rate": 0.00067974,
+      "train_total_loss": 3.706163,
+      "train_fault_class_loss": 0.077781,
+      "train_distance_loss": 1.684471,
+      "train_high_r_loss": 0.115796,
+      "train_cable_health_loss": 0.070127,
+      "val_total_loss": 3.567216,
+      "val_fault_class_loss": 0.070361,
+      "val_distance_loss": 1.619546,
+      "val_high_r_loss": 0.133539,
+      "val_cable_health_loss": 0.069421,
+      "val_accuracy": 0.937843,
+      "val_macro_f1": 0.936492,
+      "val_distance_mae_km": 1.807228,
+      "val_high_r_f1": 0.929577,
+      "val_cable_health_f1": 0.96144,
+      "is_best_epoch": false
+    },
+    {
+      "epoch": 12,
+      "learning_rate": 0.00048965,
+      "train_total_loss": 3.54178,
+      "train_fault_class_loss": 0.066884,
+      "train_distance_loss": 1.632205,
+      "train_high_r_loss": 0.091215,
+      "train_cable_health_loss": 0.058339,
+      "val_total_loss": 3.266877,
+      "val_fault_class_loss": 0.070311,
+      "val_distance_loss": 1.467289,
+      "val_high_r_loss": 0.140558,
+      "val_cable_health_loss": 0.068136,
+      "val_accuracy": 0.937843,
+      "val_macro_f1": 0.936604,
+      "val_distance_mae_km": 1.651764,
+      "val_high_r_f1": 0.889474,
+      "val_cable_health_f1": 0.963918,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 13,
+      "learning_rate": 0.00032304,
+      "train_total_loss": 3.493309,
+      "train_fault_class_loss": 0.064698,
+      "train_distance_loss": 1.605739,
+      "train_high_r_loss": 0.101197,
+      "train_cable_health_loss": 0.059327,
+      "val_total_loss": 3.348772,
+      "val_fault_class_loss": 0.066525,
+      "val_distance_loss": 1.519448,
+      "val_high_r_loss": 0.130011,
+      "val_cable_health_loss": 0.061405,
+      "val_accuracy": 0.946069,
+      "val_macro_f1": 0.945228,
+      "val_distance_mae_km": 1.706781,
+      "val_high_r_f1": 0.909574,
+      "val_cable_health_f1": 0.963918,
+      "is_best_epoch": false
+    },
+    {
+      "epoch": 14,
+      "learning_rate": 0.0001863,
+      "train_total_loss": 3.433586,
+      "train_fault_class_loss": 0.062047,
+      "train_distance_loss": 1.584448,
+      "train_high_r_loss": 0.090263,
+      "train_cable_health_loss": 0.057435,
+      "val_total_loss": 3.292759,
+      "val_fault_class_loss": 0.067445,
+      "val_distance_loss": 1.486801,
+      "val_high_r_loss": 0.133698,
+      "val_cable_health_loss": 0.067027,
+      "val_accuracy": 0.945155,
+      "val_macro_f1": 0.9444,
+      "val_distance_mae_km": 1.672651,
+      "val_high_r_f1": 0.883721,
+      "val_cable_health_f1": 0.963918,
+      "is_best_epoch": false
+    },
+    {
+      "epoch": 15,
+      "learning_rate": 8.469e-05,
+      "train_total_loss": 3.386189,
+      "train_fault_class_loss": 0.060618,
+      "train_distance_loss": 1.565515,
+      "train_high_r_loss": 0.087345,
+      "train_cable_health_loss": 0.053101,
+      "val_total_loss": 3.164436,
+      "val_fault_class_loss": 0.066857,
+      "val_distance_loss": 1.424767,
+      "val_high_r_loss": 0.132485,
+      "val_cable_health_loss": 0.064529,
+      "val_accuracy": 0.942413,
+      "val_macro_f1": 0.941521,
+      "val_distance_mae_km": 1.609046,
+      "val_high_r_f1": 0.888312,
+      "val_cable_health_f1": 0.963918,
+      "is_best_epoch": true
+    },
+    {
+      "epoch": 16,
+      "learning_rate": 2.213e-05,
+      "train_total_loss": 3.315188,
+      "train_fault_class_loss": 0.060254,
+      "train_distance_loss": 1.530917,
+      "train_high_r_loss": 0.085362,
+      "train_cable_health_loss": 0.05217,
+      "val_total_loss": 3.157829,
+      "val_fault_class_loss": 0.067577,
+      "val_distance_loss": 1.423469,
+      "val_high_r_loss": 0.127374,
+      "val_cable_health_loss": 0.06189,
+      "val_accuracy": 0.941499,
+      "val_macro_f1": 0.940493,
+      "val_distance_mae_km": 1.606541,
+      "val_high_r_f1": 0.907162,
+      "val_cable_health_f1": 0.963918,
+      "is_best_epoch": true
+    }
+  ],
+  "saved_paths": {
+    "experiment_dir": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20",
+    "best_checkpoint_pt": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\checkpoints\\best_model.pt",
+    "final_checkpoint_pt": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\checkpoints\\final_model.pt",
+    "training_config_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\configs\\training_config.json",
+    "model_config_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\configs\\model_config.json",
+    "loss_config_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\configs\\loss_config.json",
+    "split_reference_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\configs\\split_reference.json",
+    "normalization_stats_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\configs\\normalization_stats.json",
+    "epoch_metrics_csv": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\history\\epoch_metrics.csv",
+    "training_history_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\history\\training_history.json",
+    "tensorboard_dir": null,
+    "val_evaluation_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\reports\\val_evaluation.json",
+    "val_predictions_csv": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\reports\\val_predictions.csv",
+    "confusion_matrix_val_csv": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\reports\\confusion_matrix_val.csv",
+    "training_report_json": "d:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\stage1_loss_study\\exp_sym_focal15_loc20\\reports\\training_report.json"
+  },
+  "registered_in_sqlite": false,
+  "created_at_utc": "2026-12-16T11:40:15.639519Z"
+}

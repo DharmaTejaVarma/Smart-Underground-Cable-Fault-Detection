@@ -1,0 +1,56 @@
+[
+  {
+    "experiment": "exp_sym_ce_loc20",
+    "elapsed_sec": 1132.9,
+    "best_epoch": 16,
+    "val_accuracy": 0.945155,
+    "val_macro_f1": 0.944526,
+    "val_mae_km": 1.633809,
+    "val_rmse_km": 2.165539,
+    "val_hr_f1_05": 0.901857,
+    "val_hr_auc": 0.99536,
+    "val_hl_f1_05": 0.963918,
+    "val_hl_auc": 0.997305,
+    "calibrated_thresholds": {
+      "high_r_threshold": 0.7,
+      "val_high_r_f1_at_threshold": 0.940845,
+      "health_threshold": 0.38,
+      "val_health_f1_at_threshold": 0.963918
+    },
+    "val_per_class": {
+      "HEALTHY": 0.958333,
+      "LG": 0.980716,
+      "LL": 0.910995,
+      "LLG": 0.909091,
+      "LLL": 0.973545,
+      "HIGH_R": 0.934473
+    }
+  },
+  {
+    "experiment": "exp_sym_focal15_loc20",
+    "elapsed_sec": 991.0,
+    "best_epoch": 16,
+    "val_accuracy": 0.941499,
+    "val_macro_f1": 0.940493,
+    "val_mae_km": 1.606541,
+    "val_rmse_km": 2.14505,
+    "val_hr_f1_05": 0.907162,
+    "val_hr_auc": 0.995061,
+    "val_hl_f1_05": 0.963918,
+    "val_hl_auc": 0.997417,
+    "calibrated_thresholds": {
+      "high_r_threshold": 0.8,
+      "val_high_r_f1_at_threshold": 0.942529,
+      "health_threshold": 0.73,
+      "val_health_f1_at_threshold": 0.966408
+    },
+    "val_per_class": {
+      "HEALTHY": 0.958333,
+      "LG": 0.983516,
+      "LL": 0.89604,
+      "LLG": 0.867925,
+      "LLL": 1.0,
+      "HIGH_R": 0.937143
+    }
+  }
+]

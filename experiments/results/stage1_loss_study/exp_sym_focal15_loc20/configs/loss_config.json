@@ -1,0 +1,16 @@
+{
+  "classification_weight": 2.5,
+  "localization_weight": 2.0,
+  "high_r_weight": 0.75,
+  "health_weight": 0.75,
+  "distance_loss_type": "smooth_l1",
+  "huber_beta": 0.4,
+  "label_smoothing": 0.02,
+  "focal_gamma": 1.5,
+  "class_weights": null,
+  "high_r_pos_weight": 3.5,
+  "health_pos_weight": 3.5,
+  "normalize_distance_target": false,
+  "cable_length_km": 10.0,
+  "num_fault_classes": 6
+}

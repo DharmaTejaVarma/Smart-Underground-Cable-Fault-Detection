@@ -1,0 +1,74 @@
+{
+  "study_name": "cnn_bilstm_se_tuning",
+  "objective_metric": "val_total_loss",
+  "direction": "minimize",
+  "n_trials_completed": 3,
+  "best_trial_number": 2,
+  "best_val_objective": 4.042474,
+  "best_params": {
+    "learning_rate": 0.003120615451268034,
+    "weight_decay": 2.6587543983272695e-05,
+    "dropout_rate": 0.10454749016213019,
+    "localization_loss_weight": 0.7751067647801507,
+    "high_r_loss_weight": 0.4781816822196533,
+    "health_loss_weight": 0.6435673237241784
+  },
+  "trials": [
+    {
+      "trial_number": 0,
+      "params": {
+        "learning_rate": 0.0008605034792033113,
+        "weight_decay": 0.0007969454818643932,
+        "dropout_rate": 0.26959818254342155,
+        "localization_loss_weight": 1.397987726295555,
+        "high_r_loss_weight": 0.3670139803318274,
+        "health_loss_weight": 0.36699589025215196
+      },
+      "best_epoch": 4,
+      "val_objective": 7.229518,
+      "val_accuracy": 0.25,
+      "val_macro_f1": 0.127273,
+      "val_distance_mae_km": 4.168973,
+      "val_high_r_f1": 0.0,
+      "val_cable_health_f1": 0.0
+    },
+    {
+      "trial_number": 1,
+      "params": {
+        "learning_rate": 0.00035325689198663964,
+        "weight_decay": 0.0005399484409787432,
+        "dropout_rate": 0.23033450352296264,
+        "localization_loss_weight": 1.5621088666940683,
+        "high_r_loss_weight": 0.26543837072185184,
+        "health_loss_weight": 0.9774323891214958
+      },
+      "best_epoch": 4,
+      "val_objective": 9.016976,
+      "val_accuracy": 0.25,
+      "val_macro_f1": 0.162393,
+      "val_distance_mae_km": 4.701036,
+      "val_high_r_f1": 0.0,
+      "val_cable_health_f1": 0.0
+    },
+    {
+      "trial_number": 2,
+      "params": {
+        "learning_rate": 0.003120615451268034,
+        "weight_decay": 2.6587543983272695e-05,
+        "dropout_rate": 0.10454749016213019,
+        "localization_loss_weight": 0.7751067647801507,
+        "high_r_loss_weight": 0.4781816822196533,
+        "health_loss_weight": 0.6435673237241784
+      },
+      "best_epoch": 4,
+      "val_objective": 4.042474,
+      "val_accuracy": 0.25,
+      "val_macro_f1": 0.127273,
+      "val_distance_mae_km": 3.026563,
+      "val_high_r_f1": 0.0,
+      "val_cable_health_f1": 0.0
+    }
+  ],
+  "test_evaluated_during_tuning": false,
+  "tuning_guardrail_note": "Optuna trials trained exclusively on train split and evaluated exclusively on validation split. Test split was untouched and never reported during tuning."
+}

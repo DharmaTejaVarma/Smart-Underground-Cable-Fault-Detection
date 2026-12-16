@@ -1,0 +1,9 @@
+model_name,observed_mae_km,delta_vs_1_6_km,lower_error_than_1_6_km_on_local_split,comparability_status,factual_assessment
+rf_baseline,2.217673,0.617673,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.2177 km (+0.6177 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+svm_baseline,2.217673,0.617673,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.2177 km (+0.6177 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+rf_svm_ensemble_baseline,2.217673,0.617673,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.2177 km (+0.6177 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+1d_cnn,2.600456,1.000456,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.6005 km (+1.0005 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+bilstm_only,2.703211,1.103211,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.7032 km (+1.1032 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+cnn_bilstm,2.648481,1.048481,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.6485 km (+1.0485 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+cnn_bilstm_se,2.652377,1.052377,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.6524 km (+1.0524 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.
+full_cnn_bilstm_se_multitask,2.632512,1.032512,False,MATH_EQUIVALENT_DIFFERENT_DATA,Observed MAE = 2.6325 km (+1.0325 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.

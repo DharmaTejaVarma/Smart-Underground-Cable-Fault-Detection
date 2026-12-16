@@ -1,0 +1,66 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & local secrets
+.env
+.env.local
+
+# SQLite databases
+database/*.db
+database/*.db-shm
+database/*.db-wal
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/*.log
+logs/*.log.*
+
+# Data & ML artifacts (keep folder placeholders)
+data/raw/*
+!data/raw/.gitkeep
+data/synthetic/*
+!data/synthetic/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/artifacts/*
+!data/artifacts/.gitkeep
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Archives, waveforms, large binary datasets, and serialized sklearn artifacts
+*.zip
+*.npy
+*.npz
+*.parquet
+*.pkl
+*.joblib
+datasets/raw/
+datasets/imported/raw/
+datasets/synthetic/
+datasets/combined/
+
+# TensorBoard & experimental/probe PyTorch checkpoints (keep final promoted checkpoints)
+events.out.tfevents*
+**/tensorboard/
+experiments/results/_probes/
+experiments/**/*.pt
+experiments/**/*.pth
+!experiments/results/cnn_bilstm_se_7200_v2/checkpoints/best_model.pt

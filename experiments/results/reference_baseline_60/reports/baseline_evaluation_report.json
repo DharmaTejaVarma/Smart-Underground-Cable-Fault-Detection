@@ -1,0 +1,734 @@
+{
+  "experiment_name": "reference_baseline_60",
+  "dataset_name": "reference_cable_60",
+  "dataset_version": "v1.0.0",
+  "split_sizes": {
+    "train": 36,
+    "val": 12,
+    "test": 12
+  },
+  "split_signature_sha256": "758bbcd97f86f3b3eacc69a885cb637c5d9b1f3d65062a9cd72b5042b34ea89f",
+  "num_features": 151,
+  "feature_names": [
+    "Va_stat_mean",
+    "Va_stat_std",
+    "Va_stat_rms",
+    "Va_stat_min",
+    "Va_stat_max",
+    "Va_stat_peak_abs",
+    "Va_stat_peak_to_peak",
+    "Va_stat_skewness",
+    "Va_stat_kurtosis",
+    "Va_stat_crest_factor",
+    "Va_stat_zero_crossing_rate",
+    "Va_stat_energy",
+    "Va_stat_half_window_rms_ratio",
+    "Vb_stat_mean",
+    "Vb_stat_std",
+    "Vb_stat_rms",
+    "Vb_stat_min",
+    "Vb_stat_max",
+    "Vb_stat_peak_abs",
+    "Vb_stat_peak_to_peak",
+    "Vb_stat_skewness",
+    "Vb_stat_kurtosis",
+    "Vb_stat_crest_factor",
+    "Vb_stat_zero_crossing_rate",
+    "Vb_stat_energy",
+    "Vb_stat_half_window_rms_ratio",
+    "Vc_stat_mean",
+    "Vc_stat_std",
+    "Vc_stat_rms",
+    "Vc_stat_min",
+    "Vc_stat_max",
+    "Vc_stat_peak_abs",
+    "Vc_stat_peak_to_peak",
+    "Vc_stat_skewness",
+    "Vc_stat_kurtosis",
+    "Vc_stat_crest_factor",
+    "Vc_stat_zero_crossing_rate",
+    "Vc_stat_energy",
+    "Vc_stat_half_window_rms_ratio",
+    "Ia_stat_mean",
+    "Ia_stat_std",
+    "Ia_stat_rms",
+    "Ia_stat_min",
+    "Ia_stat_max",
+    "Ia_stat_peak_abs",
+    "Ia_stat_peak_to_peak",
+    "Ia_stat_skewness",
+    "Ia_stat_kurtosis",
+    "Ia_stat_crest_factor",
+    "Ia_stat_zero_crossing_rate",
+    "Ia_stat_energy",
+    "Ia_stat_half_window_rms_ratio",
+    "Ib_stat_mean",
+    "Ib_stat_std",
+    "Ib_stat_rms",
+    "Ib_stat_min",
+    "Ib_stat_max",
+    "Ib_stat_peak_abs",
+    "Ib_stat_peak_to_peak",
+    "Ib_stat_skewness",
+    "Ib_stat_kurtosis",
+    "Ib_stat_crest_factor",
+    "Ib_stat_zero_crossing_rate",
+    "Ib_stat_energy",
+    "Ib_stat_half_window_rms_ratio",
+    "Ic_stat_mean",
+    "Ic_stat_std",
+    "Ic_stat_rms",
+    "Ic_stat_min",
+    "Ic_stat_max",
+    "Ic_stat_peak_abs",
+    "Ic_stat_peak_to_peak",
+    "Ic_stat_skewness",
+    "Ic_stat_kurtosis",
+    "Ic_stat_crest_factor",
+    "Ic_stat_zero_crossing_rate",
+    "Ic_stat_energy",
+    "Ic_stat_half_window_rms_ratio",
+    "Va_freq_fundamental_energy_ratio",
+    "Va_freq_harmonic_energy_ratio",
+    "Va_freq_mid_band_energy_ratio",
+    "Va_freq_high_band_energy_ratio",
+    "Va_freq_thd_proxy",
+    "Va_freq_spectral_centroid_hz",
+    "Va_freq_spectral_bandwidth_hz",
+    "Va_freq_spectral_entropy",
+    "Va_freq_dominant_freq_hz",
+    "Vb_freq_fundamental_energy_ratio",
+    "Vb_freq_harmonic_energy_ratio",
+    "Vb_freq_mid_band_energy_ratio",
+    "Vb_freq_high_band_energy_ratio",
+    "Vb_freq_thd_proxy",
+    "Vb_freq_spectral_centroid_hz",
+    "Vb_freq_spectral_bandwidth_hz",
+    "Vb_freq_spectral_entropy",
+    "Vb_freq_dominant_freq_hz",
+    "Vc_freq_fundamental_energy_ratio",
+    "Vc_freq_harmonic_energy_ratio",
+    "Vc_freq_mid_band_energy_ratio",
+    "Vc_freq_high_band_energy_ratio",
+    "Vc_freq_thd_proxy",
+    "Vc_freq_spectral_centroid_hz",
+    "Vc_freq_spectral_bandwidth_hz",
+    "Vc_freq_spectral_entropy",
+    "Vc_freq_dominant_freq_hz",
+    "Ia_freq_fundamental_energy_ratio",
+    "Ia_freq_harmonic_energy_ratio",
+    "Ia_freq_mid_band_energy_ratio",
+    "Ia_freq_high_band_energy_ratio",
+    "Ia_freq_thd_proxy",
+    "Ia_freq_spectral_centroid_hz",
+    "Ia_freq_spectral_bandwidth_hz",
+    "Ia_freq_spectral_entropy",
+    "Ia_freq_dominant_freq_hz",
+    "Ib_freq_fundamental_energy_ratio",
+    "Ib_freq_harmonic_energy_ratio",
+    "Ib_freq_mid_band_energy_ratio",
+    "Ib_freq_high_band_energy_ratio",
+    "Ib_freq_thd_proxy",
+    "Ib_freq_spectral_centroid_hz",
+    "Ib_freq_spectral_bandwidth_hz",
+    "Ib_freq_spectral_entropy",
+    "Ib_freq_dominant_freq_hz",
+    "Ic_freq_fundamental_energy_ratio",
+    "Ic_freq_harmonic_energy_ratio",
+    "Ic_freq_mid_band_energy_ratio",
+    "Ic_freq_high_band_energy_ratio",
+    "Ic_freq_thd_proxy",
+    "Ic_freq_spectral_centroid_hz",
+    "Ic_freq_spectral_bandwidth_hz",
+    "Ic_freq_spectral_entropy",
+    "Ic_freq_dominant_freq_hz",
+    "three_phase_V0_rms",
+    "three_phase_V0_peak",
+    "three_phase_V0_to_phase_ratio",
+    "three_phase_I0_rms",
+    "three_phase_I0_peak",
+    "three_phase_I0_to_phase_ratio",
+    "three_phase_Vab_rms",
+    "three_phase_Vbc_rms",
+    "three_phase_Vca_rms",
+    "three_phase_V_rms_std",
+    "three_phase_V_min_to_max_ratio",
+    "three_phase_I_rms_std",
+    "three_phase_I_max_to_min_ratio",
+    "three_phase_Za_ohm_proxy",
+    "three_phase_Zb_ohm_proxy",
+    "three_phase_Zc_ohm_proxy",
+    "three_phase_Z_min_ohm_proxy",
+    "three_phase_P_inst_mean",
+    "three_phase_P_inst_std"
+  ],
+  "classification_results": {
+    "random_forest_classifier": {
+      "val": {
+        "model_name": "random_forest_classifier",
+        "split_name": "val",
+        "num_samples": 12,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "class_labels": [
+          "HEALTHY",
+          "LG",
+          "LL",
+          "LLG",
+          "LLL",
+          "HIGH_R"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "per_class_metrics": {
+          "HEALTHY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LG": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LLG": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LLL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "HIGH_R": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          }
+        }
+      },
+      "test": {
+        "model_name": "random_forest_classifier",
+        "split_name": "test",
+        "num_samples": 12,
+        "accuracy": 0.833333,
+        "balanced_accuracy": 0.833333,
+        "macro_precision": 0.888889,
+        "macro_recall": 0.833333,
+        "macro_f1": 0.822222,
+        "weighted_f1": 0.822222,
+        "class_labels": [
+          "HEALTHY",
+          "LG",
+          "LL",
+          "LLG",
+          "LLL",
+          "HIGH_R"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "per_class_metrics": {
+          "HEALTHY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LG": {
+            "precision": 0.666667,
+            "recall": 1.0,
+            "f1_score": 0.8,
+            "support": 2.0
+          },
+          "LL": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1_score": 0.666667,
+            "support": 2.0
+          },
+          "LLG": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1_score": 0.666667,
+            "support": 2.0
+          },
+          "LLL": {
+            "precision": 0.666667,
+            "recall": 1.0,
+            "f1_score": 0.8,
+            "support": 2.0
+          },
+          "HIGH_R": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          }
+        }
+      }
+    },
+    "svm_classifier": {
+      "val": {
+        "model_name": "svm_classifier",
+        "split_name": "val",
+        "num_samples": 12,
+        "accuracy": 0.666667,
+        "balanced_accuracy": 0.666667,
+        "macro_precision": 0.611111,
+        "macro_recall": 0.666667,
+        "macro_f1": 0.633333,
+        "weighted_f1": 0.633333,
+        "class_labels": [
+          "HEALTHY",
+          "LG",
+          "LL",
+          "LLG",
+          "LLL",
+          "HIGH_R"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "per_class_metrics": {
+          "HEALTHY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LG": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          },
+          "LL": {
+            "precision": 0.333333,
+            "recall": 0.5,
+            "f1_score": 0.4,
+            "support": 2.0
+          },
+          "LLG": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 2.0
+          },
+          "LLL": {
+            "precision": 0.333333,
+            "recall": 0.5,
+            "f1_score": 0.4,
+            "support": 2.0
+          },
+          "HIGH_R": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 2.0
+          }
+        }
+      },
+      "test": {
+        "model_name": "svm_classifier",
+        "split_name": "test",
+        "num_samples": 12,
+        "accuracy": 0.416667,
+        "balanced_accuracy": 0.416667,
+        "macro_precision": 0.277778,
+        "macro_recall": 0.416667,
+        "macro_f1": 0.327778,
+        "weighted_f1": 0.327778,
+        "class_labels": [
+          "HEALTHY",
+          "LG",
+          "LL",
+          "LLG",
+          "LLL",
+          "HIGH_R"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "per_class_metrics": {
+          "HEALTHY": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1_score": 0.666667,
+            "support": 2.0
+          },
+          "LG": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1_score": 0.5,
+            "support": 2.0
+          },
+          "LL": {
+            "precision": 0.333333,
+            "recall": 0.5,
+            "f1_score": 0.4,
+            "support": 2.0
+          },
+          "LLG": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 2.0
+          },
+          "LLL": {
+            "precision": 0.333333,
+            "recall": 0.5,
+            "f1_score": 0.4,
+            "support": 2.0
+          },
+          "HIGH_R": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 2.0
+          }
+        }
+      }
+    }
+  },
+  "regression_results": {
+    "val": {
+      "model_name": "rf_distance_regressor",
+      "split_name": "val",
+      "num_total_samples": 12,
+      "num_faulted_samples": 10,
+      "num_healthy_excluded": 2,
+      "healthy_handling_policy": "Healthy samples excluded from fault-distance regression and masked as null.",
+      "mae_km": 2.469178,
+      "rmse_km": 2.789769,
+      "median_abs_error_km": 2.602987,
+      "max_error_km": 4.708679,
+      "mape_pct": 49.8455,
+      "r2_score": -0.36382,
+      "per_fault_class_mae_km": {
+        "LG": 4.265891,
+        "LL": 0.623772,
+        "LLG": 3.057013,
+        "LLL": 2.128476,
+        "HIGH_R": 2.270736
+      }
+    },
+    "test": {
+      "model_name": "rf_distance_regressor",
+      "split_name": "test",
+      "num_total_samples": 12,
+      "num_faulted_samples": 10,
+      "num_healthy_excluded": 2,
+      "healthy_handling_policy": "Healthy samples excluded from fault-distance regression and masked as null.",
+      "mae_km": 2.249978,
+      "rmse_km": 2.662997,
+      "median_abs_error_km": 2.429081,
+      "max_error_km": 3.982582,
+      "mape_pct": 215.6764,
+      "r2_score": 0.131838,
+      "per_fault_class_mae_km": {
+        "LG": 2.864516,
+        "LL": 1.969352,
+        "LLG": 3.098566,
+        "LLL": 1.293239,
+        "HIGH_R": 2.024217
+      }
+    }
+  },
+  "two_stage_localization_test": {
+    "split_name": "test",
+    "total_samples": 12,
+    "true_healthy_count": 2,
+    "healthy_masked_as_null_count": 2,
+    "healthy_false_fault_distance_count": 0,
+    "faulted_missed_as_healthy_count": 0,
+    "detected_faults_evaluated": 10,
+    "detected_faults_mae_km": 2.249978,
+    "detected_faults_rmse_km": 2.662997
+  },
+  "top_rf_classifier_features": [
+    {
+      "feature": "three_phase_I0_to_phase_ratio",
+      "importance": 0.034854
+    },
+    {
+      "feature": "three_phase_I0_peak",
+      "importance": 0.033366
+    },
+    {
+      "feature": "three_phase_I0_rms",
+      "importance": 0.032758
+    },
+    {
+      "feature": "three_phase_I_rms_std",
+      "importance": 0.030993
+    },
+    {
+      "feature": "Ic_freq_spectral_bandwidth_hz",
+      "importance": 0.027305
+    },
+    {
+      "feature": "three_phase_I_max_to_min_ratio",
+      "importance": 0.027144
+    },
+    {
+      "feature": "three_phase_V0_rms",
+      "importance": 0.025277
+    },
+    {
+      "feature": "three_phase_P_inst_std",
+      "importance": 0.02451
+    },
+    {
+      "feature": "Vc_freq_spectral_bandwidth_hz",
+      "importance": 0.023639
+    },
+    {
+      "feature": "three_phase_V0_to_phase_ratio",
+      "importance": 0.02293
+    },
+    {
+      "feature": "three_phase_V0_peak",
+      "importance": 0.021667
+    },
+    {
+      "feature": "Ia_freq_fundamental_energy_ratio",
+      "importance": 0.016648
+    },
+    {
+      "feature": "Vc_freq_mid_band_energy_ratio",
+      "importance": 0.01562
+    },
+    {
+      "feature": "Ib_stat_crest_factor",
+      "importance": 0.014224
+    },
+    {
+      "feature": "Vc_stat_max",
+      "importance": 0.01415
+    }
+  ],
+  "saved_paths": {
+    "experiment_dir": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60",
+    "feature_extraction_config_json": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\feature_extraction_config.json",
+    "split_reference_json": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\split_reference.json",
+    "models": {
+      "random_forest_classifier": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\models\\random_forest_classifier",
+      "svm_classifier": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\models\\svm_classifier",
+      "rf_distance_regressor": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\models\\rf_distance_regressor"
+    },
+    "classification_comparison_csv": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\reports\\classification_comparison.csv",
+    "confusion_matrix_rf_test_csv": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\reports\\confusion_matrix_rf_test.csv",
+    "confusion_matrix_svm_test_csv": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\reports\\confusion_matrix_svm_test.csv",
+    "regression_predictions_test_csv": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\reports\\regression_predictions_test.csv",
+    "baseline_evaluation_report_json": "D:\\Final_year_projects\\Smart Underground Cable Fault Detection\\experiments\\results\\reference_baseline_60\\reports\\baseline_evaluation_report.json"
+  },
+  "disclaimer": "Baseline metrics are evaluated on this project's synthetic Python pi-cascade dataset and scenario-grouped split. They do NOT reproduce the base paper's original dataset or exact published numbers unless identical source data and evaluation protocols are used.",
+  "registered_in_sqlite": false,
+  "created_at_utc": "2026-12-15T17:19:56.082551Z"
+}

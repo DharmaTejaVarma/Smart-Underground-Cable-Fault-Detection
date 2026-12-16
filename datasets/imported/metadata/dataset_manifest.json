@@ -1,0 +1,31 @@
+{
+  "total_samples": 7200,
+  "class_counts": {
+    "LG": 1200,
+    "LL": 1200,
+    "LLG": 1200,
+    "LLL": 1200,
+    "HIGH_R": 1200,
+    "HEALTHY": 1200
+  },
+  "channels": [
+    "Va",
+    "Vb",
+    "Vc",
+    "Ia",
+    "Ib",
+    "Ic"
+  ],
+  "sampling_frequency_hz": 50000,
+  "frequency_hz": 50.0,
+  "time_points_per_sample": 1000,
+  "duration_seconds": 0.02,
+  "cable_length_km_assumed": 10,
+  "seed": 42,
+  "split_per_class": {
+    "train": 840,
+    "validation": 180,
+    "test": 180
+  },
+  "critical_limitation": "Illustrative signal-level prototype, not MATLAB/Simulink output or a validated distributed-parameter cable simulation. Do not use for claims of physical validity or real-world accuracy."
+}

@@ -1,0 +1,60 @@
+{
+  "total_samples": 7200,
+  "all_finite": true,
+  "classes": {
+    "LG": {
+      "samples": 1200,
+      "shape": [
+        1200,
+        6,
+        1000
+      ],
+      "finite": true
+    },
+    "LL": {
+      "samples": 1200,
+      "shape": [
+        1200,
+        6,
+        1000
+      ],
+      "finite": true
+    },
+    "LLG": {
+      "samples": 1200,
+      "shape": [
+        1200,
+        6,
+        1000
+      ],
+      "finite": true
+    },
+    "LLL": {
+      "samples": 1200,
+      "shape": [
+        1200,
+        6,
+        1000
+      ],
+      "finite": true
+    },
+    "HIGH_R": {
+      "samples": 1200,
+      "shape": [
+        1200,
+        6,
+        1000
+      ],
+      "finite": true
+    },
+    "HEALTHY": {
+      "samples": 1200,
+      "shape": [
+        1200,
+        6,
+        1000
+      ],
+      "finite": true
+    }
+  }
+}

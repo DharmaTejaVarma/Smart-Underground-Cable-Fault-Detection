@@ -1,0 +1,36 @@
+{
+  "kernel": "rbf",
+  "c": 10.0,
+  "gamma": "scale",
+  "class_weight": "balanced",
+  "probability": true,
+  "random_state": 42,
+  "feature_config": {
+    "sampling_rate_hz": 50000.0,
+    "nominal_frequency_hz": 50.0,
+    "channel_names": [
+      "Va",
+      "Vb",
+      "Vc",
+      "Ia",
+      "Ib",
+      "Ic"
+    ],
+    "include_statistical": true,
+    "include_frequency_domain": true,
+    "include_three_phase": true,
+    "fundamental_band_hz": [
+      35.0,
+      65.0
+    ],
+    "harmonic_band_hz": [
+      65.0,
+      500.0
+    ],
+    "mid_band_hz": [
+      500.0,
+      5000.0
+    ],
+    "eps": 1e-09
+  }
+}

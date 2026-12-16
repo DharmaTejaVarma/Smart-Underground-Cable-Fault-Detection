@@ -1,0 +1,116 @@
+{
+  "dataset_name": "underground_cable_fault_11kv",
+  "dataset_version": "v1.0.0",
+  "validation_passed": true,
+  "total_generated_samples": 7200,
+  "accepted_samples": 7200,
+  "rejected_samples": 0,
+  "generation_failures": 0,
+  "sample_counts_by_class": {
+    "HEALTHY": 1200,
+    "LG": 1200,
+    "LL": 1200,
+    "LLG": 1200,
+    "LLL": 1200,
+    "HIGH_R": 1200
+  },
+  "class_audit": {
+    "HEALTHY": {
+      "accepted_samples": 1200,
+      "shard_waveform_rows": 1200,
+      "shape_errors": 0,
+      "non_finite_rows": 0,
+      "shard_count": 12
+    },
+    "LG": {
+      "accepted_samples": 1200,
+      "shard_waveform_rows": 1200,
+      "shape_errors": 0,
+      "non_finite_rows": 0,
+      "shard_count": 12
+    },
+    "LL": {
+      "accepted_samples": 1200,
+      "shard_waveform_rows": 1200,
+      "shape_errors": 0,
+      "non_finite_rows": 0,
+      "shard_count": 12
+    },
+    "LLG": {
+      "accepted_samples": 1200,
+      "shard_waveform_rows": 1200,
+      "shape_errors": 0,
+      "non_finite_rows": 0,
+      "shard_count": 12
+    },
+    "LLL": {
+      "accepted_samples": 1200,
+      "shard_waveform_rows": 1200,
+      "shape_errors": 0,
+      "non_finite_rows": 0,
+      "shard_count": 12
+    },
+    "HIGH_R": {
+      "accepted_samples": 1200,
+      "shard_waveform_rows": 1200,
+      "shape_errors": 0,
+      "non_finite_rows": 0,
+      "shard_count": 12
+    }
+  },
+  "processed_split_sizes": {
+    "train": 5379,
+    "validation": 1094,
+    "test": 727
+  },
+  "split_leakage_count": 0,
+  "metadata_issues": [],
+  "signal_quality_statistics": {
+    "overall": {
+      "va_rms_mean_v": 5685.923,
+      "ia_rms_mean_a": 594.749,
+      "max_voltage_abs_v": 12587.784,
+      "max_current_abs_a": 8924.041
+    },
+    "by_class": {
+      "HEALTHY": {
+        "count": 1200,
+        "va_rms_mean_v": 6029.093,
+        "ia_rms_mean_a": 251.037,
+        "ia_max_abs_a": 623.987
+      },
+      "LG": {
+        "count": 1200,
+        "va_rms_mean_v": 5764.522,
+        "ia_rms_mean_a": 506.85,
+        "ia_max_abs_a": 8924.041
+      },
+      "LL": {
+        "count": 1200,
+        "va_rms_mean_v": 5519.03,
+        "ia_rms_mean_a": 806.869,
+        "ia_max_abs_a": 6923.891
+      },
+      "LLG": {
+        "count": 1200,
+        "va_rms_mean_v": 5576.082,
+        "ia_rms_mean_a": 716.957,
+        "ia_max_abs_a": 7490.477
+      },
+      "LLL": {
+        "count": 1200,
+        "va_rms_mean_v": 5201.988,
+        "ia_rms_mean_a": 1032.194,
+        "ia_max_abs_a": 7335.233
+      },
+      "HIGH_R": {
+        "count": 1200,
+        "va_rms_mean_v": 6024.823,
+        "ia_rms_mean_a": 254.586,
+        "ia_max_abs_a": 661.868
+      }
+    }
+  },
+  "high_r_definition": "fault_resistance_ohm >= 100.0 ohm",
+  "validated_at_utc": "2026-12-16T10:18:18.495023+00:00"
+}

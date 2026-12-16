@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-underground-cable-fault-detection"
+version = "0.1.0"
+description = "Smart Underground Cable Fault Detection and Localization Using AI-Based Synthetic Dataset Generation and Deep Learning"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pyrefly]
+preset = "basic"
+project-includes = ["src", "tests", "run.py", "data_generation"]
+project-excludes = ["**/__pycache__", "**/.pytest_cache", "experiments", "data"]
+search-path = [".", "src"]
+python-version = "3.11"
+fallback-python-interpreter-name = "python"

@@ -1,0 +1,9 @@
+head_name,split_name,positive_label,num_samples,num_positive_true,num_positive_pred,accuracy,precision,recall,f1_score,confusion_matrix_2x2,roc_auc
+cable_health_classification,test,HEALTHY,12,2,2,1.0,1.0,1.0,1.0,"[[10, 0], [0, 2]]",1.0
+cable_health_classification,test,HEALTHY,12,2,2,1.0,1.0,1.0,1.0,"[[10, 0], [0, 2]]",1.0
+cable_health_classification,test,HEALTHY,12,2,2,1.0,1.0,1.0,1.0,"[[10, 0], [0, 2]]",1.0
+cable_health_classification,test,HEALTHY,12,2,2,0.666667,0.0,0.0,0.0,"[[8, 2], [2, 0]]",0.7
+cable_health_classification,test,HEALTHY,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.8
+cable_health_classification,test,HEALTHY,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.75
+cable_health_classification,test,HEALTHY,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.75
+cable_health_classification,test,HEALTHY,12,2,2,0.666667,0.0,0.0,0.0,"[[8, 2], [2, 0]]",0.75

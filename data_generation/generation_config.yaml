@@ -1,0 +1,80 @@
+# Development-time offline dataset generation configuration
+# Executed manually via terminal (`python -m data_generation.generate_dataset --all`).
+
+dataset:
+  output_root: "datasets"
+  dataset_name: "underground_cable_fault_11kv"
+  dataset_version: "v1.0.0"
+  samples_per_class: 1200
+  random_seed: 42
+  batch_shard_size: 100
+  max_retries_per_sample: 2
+  workers: 0  # 0 = automatic CPU core count for multiprocessing
+
+cable:
+  profile_name: "XLPE-11kV-Reference-10km"
+  cable_type: "XLPE"
+  length_km: 10.0
+  rated_voltage_kv: 11.0
+  nominal_frequency_hz: 50.0
+  resistance_ohm_per_km: 0.32
+  inductance_mh_per_km: 0.38
+  capacitance_uf_per_km: 0.21
+  conductance_s_per_km: 1.0e-6
+  zero_sequence_factor_r: 2.5
+  zero_sequence_factor_l: 2.5
+  zero_sequence_factor_c: 0.6
+
+simulation:
+  # Auto-prefers MATLAB/Simulink if matlab.engine and .slx exist; falls back to validated Python pi-cascade solver.
+  adapter: "auto"
+  matlab_model_path: null
+  sampling_rate_hz: 50000.0
+  duration_sec: 0.2
+  pre_fault_duration_sec: 0.04
+  num_pi_sections: 20
+  measurement_end: "sending"
+  high_r_nonlinear_arc: true
+
+# High-Resistance (HIGH_R) Definition & Physical Parameter Bounds:
+# Per underground MV distribution protection practice, faults with R_f >= high_r_threshold_ohm (100.0 ohm)
+# produce fault currents near normal load current and are explicitly labeled HIGH_R.
+# Standard bolted/arc faults (LG, LL, LLG, LLL) span [0.1, 100.0) ohm.
+sampling_bounds:
+  fault_location_km_range: [0.1, 9.9]
+  endpoint_margin_km: 0.01
+  standard_resistance_ohm_range: [0.1, 99.9]
+  high_r_threshold_ohm: 100.0
+  high_r_resistance_ohm_range: [100.0, 1000.0]
+  ground_resistance_ohm_range: [0.1, 100.0]
+  inception_angle_deg_range: [0.0, 360.0]
+  load_power_mw_range: [1.0, 10.0]
+  load_power_factor_range: [0.80, 0.98]
+  source_resistance_ohm_range: [0.25, 1.0]
+  source_inductance_mh_range: [2.5, 8.0]
+  cable_variation_enabled: true
+  cable_param_variation_pct: 0.05
+  measurement_noise_enabled: true
+  snr_db_range: [28.0, 45.0]
+
+validation:
+  expected_sampling_rate_hz: 50000.0
+  expected_sequence_length: 10000
+  min_voltage_rms_v: 100.0
+  max_voltage_abs_v: 200000.0
+  min_current_rms_a: 0.1
+  max_current_abs_a: 500000.0
+  flatline_std_epsilon: 1.0e-6
+
+preprocessing:
+  filter_enabled: true
+  filter_type: "lowpass"
+  cutoff_hz: 20000.0
+  window_size_samples: 2048
+  pre_event_samples: 512
+  segmentation_mode: "auto_onset"
+  normalization_method: "z_score"
+  train_ratio: 0.75
+  validation_ratio: 0.15
+  test_ratio: 0.10
+  group_by: "parameter_cluster"

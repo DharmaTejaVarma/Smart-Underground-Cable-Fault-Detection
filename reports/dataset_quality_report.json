@@ -1,0 +1,945 @@
+{
+  "audit_stage": "PHASE_3_PRE_MERGE_VALIDATION",
+  "validated_at_utc": "2026-12-16T08:08:12.896743+00:00",
+  "merge_approved": false,
+  "merge_status": "STOPPED_INCOMPATIBLE",
+  "existing_sample_count": 6600,
+  "imported_sample_count": 7200,
+  "potential_combined_count": 13800,
+  "class_distribution": {
+    "HEALTHY": {
+      "existing": 1200,
+      "imported": 1200,
+      "potential_combined_if_resolved": 2400
+    },
+    "LG": {
+      "existing": 1200,
+      "imported": 1200,
+      "potential_combined_if_resolved": 2400
+    },
+    "LL": {
+      "existing": 1200,
+      "imported": 1200,
+      "potential_combined_if_resolved": 2400
+    },
+    "LLG": {
+      "existing": 1200,
+      "imported": 1200,
+      "potential_combined_if_resolved": 2400
+    },
+    "LLL": {
+      "existing": 1200,
+      "imported": 1200,
+      "potential_combined_if_resolved": 2400
+    },
+    "HIGH_R": {
+      "existing": 600,
+      "imported": 1200,
+      "potential_combined_if_resolved": 1800
+    }
+  },
+  "blocking_issues": [
+    {
+      "code": "HIGH_R_THRESHOLD_CONFLICT",
+      "severity": "BLOCKING",
+      "summary": "Imported HIGH_R samples violate project HIGH_R threshold (>= 100.0 ohm): 0/1200 compliant.",
+      "existing_range_ohm": [
+        100.461,
+        995.3856
+      ],
+      "imported_range_ohm": [
+        20.0964,
+        99.9659
+      ],
+      "conflict_details": "Existing dataset labels [0.1, 100.0) ohm as LG/LL/LLG/LLL and [100.0, 1000.0] ohm as HIGH_R. Imported dataset labels [0.1, 20.0) ohm as LG/LL/LLG/LLL and [20.1, 99.97] ohm as HIGH_R, producing contradictory ground-truth labels in the [20.0, 100.0) ohm regime."
+    },
+    {
+      "code": "PHYSICAL_SCALE_AND_MODEL_MISMATCH",
+      "severity": "BLOCKING",
+      "summary": "Incompatible waveform amplitude scales and physical simulation assumptions between python_pi_cascade (existing) and simplified_signal_level_prototype (imported).",
+      "existing_healthy_v_rms_v": 6030.276,
+      "imported_healthy_v_rms_v": 4490.217,
+      "voltage_rms_ratio": 0.7446,
+      "existing_fault_i_max_a": 8324.582,
+      "imported_fault_i_max_a": 688.69,
+      "current_peak_ratio": 0.0827,
+      "imported_manifest_limitation": "Illustrative signal-level prototype, not MATLAB/Simulink output or a validated distributed-parameter cable simulation. Do not use for claims of physical validity or real-world accuracy."
+    },
+    {
+      "code": "DIMENSION_DURATION_AND_SEGMENTATION_INCOMPATIBILITY",
+      "severity": "BLOCKING",
+      "summary": "Existing samples have shape (10000, 6) / 0.20s with 0.04s pre-fault for 1024-sample onset segmentation, whereas imported samples have shape (6, 1000) / 0.02s with no pre-fault window (1000 < 1024).",
+      "existing_layout": "(N, T, C)",
+      "existing_time_points": 10000,
+      "existing_duration_sec": 0.2,
+      "imported_layout": "(N, C, T)",
+      "imported_time_points": 1000,
+      "imported_duration_sec": 0.02,
+      "model_expected_sequence_length": 1024
+    }
+  ],
+  "warnings": [
+    {
+      "code": "IMPORTED_PHASE_COVERAGE_BIAS",
+      "severity": "WARNING",
+      "summary": "Imported LG samples only fault Phase A (ABC=[1200, 0, 0]), and LL/LLG only fault Phases A-B (LL ABC=[595, 605, 0]), whereas existing spans A/B/C and AB/BC/CA symmetrically."
+    },
+    {
+      "code": "METADATA_SCHEMA_DIFFERENCES",
+      "severity": "WARNING",
+      "summary": "Imported metadata lacks physical solver/phase/channel-stat columns present in existing metadata.",
+      "missing_columns_in_imported": [
+        "backend_name",
+        "capacitance_uf_per_km",
+        "class_index",
+        "fault_location_km",
+        "fault_phases",
+        "fault_subtype",
+        "ground_resistance_ohm",
+        "ia_rms_a",
+        "ib_rms_a",
+        "ic_rms_a",
+        "inception_angle_deg",
+        "inductance_mh_per_km",
+        "load_power_factor",
+        "load_power_mw",
+        "max_current_abs_a",
+        "max_voltage_abs_v",
+        "measurement_snr_db",
+        "nominal_frequency_hz",
+        "operating_class",
+        "rated_voltage_kv",
+        "reproducibility_hash",
+        "resistance_ohm_per_km",
+        "sampling_rate_hz",
+        "scenario_index",
+        "source_inductance_mh",
+        "source_resistance_ohm",
+        "va_rms_v",
+        "vb_rms_v",
+        "vc_rms_v"
+      ]
+    }
+  ],
+  "comparison_matrix": {
+    "sample_dimensions": {
+      "existing": "(N, 10000, 6) [(N, T, C)]",
+      "imported": "(N, 6, 1000) [(N, C, T)]",
+      "compatible": false
+    },
+    "num_channels": {
+      "existing": 6,
+      "imported": 6,
+      "compatible": true
+    },
+    "channel_order": {
+      "existing": [
+        "Va",
+        "Vb",
+        "Vc",
+        "Ia",
+        "Ib",
+        "Ic"
+      ],
+      "imported": [
+        "Va",
+        "Vb",
+        "Vc",
+        "Ia",
+        "Ib",
+        "Ic"
+      ],
+      "compatible": true
+    },
+    "sampling_frequency_hz": {
+      "existing": 50000.0,
+      "imported": 50000.0,
+      "compatible": true
+    },
+    "time_duration_sec": {
+      "existing": 0.2,
+      "imported": 0.02,
+      "compatible": false
+    },
+    "signal_dtype": {
+      "existing": [
+        "float32"
+      ],
+      "imported": [
+        "float32"
+      ],
+      "compatible": true
+    },
+    "nan_and_infinite_values": {
+      "existing_nan_inf": 0,
+      "imported_nan_inf": 0,
+      "compatible": true
+    },
+    "empty_or_constant_signals": {
+      "existing_bad": 0,
+      "imported_bad": 0,
+      "compatible": true
+    },
+    "metadata_completeness": {
+      "existing_columns": 33,
+      "imported_columns": 14,
+      "compatible": false
+    },
+    "class_label_and_high_r_compatibility": {
+      "existing_classes": [
+        "HEALTHY",
+        "LG",
+        "LL",
+        "LLG",
+        "LLL",
+        "HIGH_R"
+      ],
+      "imported_classes": [
+        "HEALTHY",
+        "LG",
+        "LL",
+        "LLG",
+        "LLL",
+        "HIGH_R"
+      ],
+      "existing_high_r_ohm": [
+        100.461,
+        995.3856
+      ],
+      "imported_high_r_ohm": [
+        20.0964,
+        99.9659
+      ],
+      "project_high_r_threshold_ohm": 100.0,
+      "compatible": false
+    },
+    "fault_location_units": {
+      "existing_unit": "km",
+      "imported_unit": "km",
+      "existing_range_km": [
+        0.1071,
+        9.8974
+      ],
+      "imported_range_km": [
+        0.0514,
+        9.9463
+      ],
+      "compatible": true
+    },
+    "fault_resistance_units": {
+      "existing_unit": "ohm",
+      "imported_unit": "ohm",
+      "compatible": false
+    },
+    "healthy_sample_metadata": {
+      "existing_healthy_null_location": true,
+      "existing_healthy_null_resistance": true,
+      "imported_healthy_null_location": true,
+      "imported_healthy_null_resistance": true,
+      "compatible": true
+    },
+    "cross_dataset_id_overlap": {
+      "overlapping_sample_ids": 0,
+      "overlapping_scenario_ids": 0,
+      "compatible": true
+    }
+  },
+  "existing_dataset": {
+    "source_path": "datasets\\raw",
+    "total_samples": 6600,
+    "meta_rows": 6600,
+    "unique_sample_ids": 6600,
+    "unique_scenario_ids": 6600,
+    "layout": "(N, T, C)",
+    "time_points_per_sample": 10000,
+    "sampling_rate_hz": 50000.0,
+    "nominal_frequency_hz": 50.0,
+    "cable_length_km": 10.0,
+    "expected_channels": [
+      "Va",
+      "Vb",
+      "Vc",
+      "Ia",
+      "Ib",
+      "Ic"
+    ],
+    "metadata_columns": [
+      "sample_id",
+      "scenario_id",
+      "scenario_index",
+      "operating_class",
+      "class_index",
+      "fault_subtype",
+      "fault_phases",
+      "fault_location_km",
+      "fault_resistance_ohm",
+      "ground_resistance_ohm",
+      "inception_angle_deg",
+      "cable_length_km",
+      "rated_voltage_kv",
+      "nominal_frequency_hz",
+      "sampling_rate_hz",
+      "resistance_ohm_per_km",
+      "inductance_mh_per_km",
+      "capacitance_uf_per_km",
+      "source_resistance_ohm",
+      "source_inductance_mh",
+      "load_power_mw",
+      "load_power_factor",
+      "measurement_snr_db",
+      "reproducibility_hash",
+      "backend_name",
+      "va_rms_v",
+      "vb_rms_v",
+      "vc_rms_v",
+      "ia_rms_a",
+      "ib_rms_a",
+      "ic_rms_a",
+      "max_voltage_abs_v",
+      "max_current_abs_a"
+    ],
+    "simulation_backends": [
+      "python_pi_cascade"
+    ],
+    "total_nan": 0,
+    "total_inf": 0,
+    "total_flatline_samples": 0,
+    "total_zero_samples": 0,
+    "per_class": {
+      "HEALTHY": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "shards": 12,
+        "sample_shapes": [
+          [
+            10000,
+            6
+          ]
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "channel_names": [
+          [
+            "Va",
+            "Vb",
+            "Vc",
+            "Ia",
+            "Ib",
+            "Ic"
+          ]
+        ],
+        "duration_sec": 0.2,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -9796.521,
+        "v_max_v": 9743.389,
+        "i_min_a": -650.108,
+        "i_max_a": 645.504,
+        "v_rms_mean_v": 6030.276,
+        "i_rms_mean_a": 251.086,
+        "fault_location_non_null": 0,
+        "fault_location_km_range": null,
+        "fault_resistance_non_null": 0,
+        "fault_resistance_ohm_range": null,
+        "high_r_threshold_compliant_count": 0,
+        "subtypes": {
+          "HEALTHY": 1200
+        }
+      },
+      "LG": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "shards": 12,
+        "sample_shapes": [
+          [
+            10000,
+            6
+          ]
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "channel_names": [
+          [
+            "Va",
+            "Vb",
+            "Vc",
+            "Ia",
+            "Ib",
+            "Ic"
+          ]
+        ],
+        "duration_sec": 0.2,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -12164.57,
+        "v_max_v": 12174.684,
+        "i_min_a": -9041.95,
+        "i_max_a": 8324.582,
+        "v_rms_mean_v": 5802.808,
+        "i_rms_mean_a": 601.834,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.1071,
+          9.8974
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.102,
+          99.8619
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "subtypes": {
+          "LG_A": 432,
+          "LG_C": 389,
+          "LG_B": 379
+        }
+      },
+      "LL": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "shards": 12,
+        "sample_shapes": [
+          [
+            10000,
+            6
+          ]
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "channel_names": [
+          [
+            "Va",
+            "Vb",
+            "Vc",
+            "Ia",
+            "Ib",
+            "Ic"
+          ]
+        ],
+        "duration_sec": 0.2,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -11407.071,
+        "v_max_v": 11967.981,
+        "i_min_a": -7105.412,
+        "i_max_a": 7146.82,
+        "v_rms_mean_v": 5563.168,
+        "i_rms_mean_a": 883.498,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.1106,
+          9.8929
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1,
+          99.8048
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "subtypes": {
+          "LL_AB": 406,
+          "LL_CA": 406,
+          "LL_BC": 388
+        }
+      },
+      "LLG": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "shards": 12,
+        "sample_shapes": [
+          [
+            10000,
+            6
+          ]
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "channel_names": [
+          [
+            "Va",
+            "Vb",
+            "Vc",
+            "Ia",
+            "Ib",
+            "Ic"
+          ]
+        ],
+        "duration_sec": 0.2,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -11480.754,
+        "v_max_v": 11872.678,
+        "i_min_a": -7348.424,
+        "i_max_a": 7545.478,
+        "v_rms_mean_v": 5592.366,
+        "i_rms_mean_a": 801.747,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.1056,
+          9.8764
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1005,
+          99.7357
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "subtypes": {
+          "LLG_BC": 416,
+          "LLG_CA": 412,
+          "LLG_AB": 372
+        }
+      },
+      "LLL": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "shards": 12,
+        "sample_shapes": [
+          [
+            10000,
+            6
+          ]
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "channel_names": [
+          [
+            "Va",
+            "Vb",
+            "Vc",
+            "Ia",
+            "Ib",
+            "Ic"
+          ]
+        ],
+        "duration_sec": 0.2,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -12584.4,
+        "v_max_v": 12324.509,
+        "i_min_a": -7231.691,
+        "i_max_a": 7404.045,
+        "v_rms_mean_v": 5198.777,
+        "i_rms_mean_a": 1028.298,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.1017,
+          9.894
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1002,
+          99.5687
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "subtypes": {
+          "LLL_ABC": 1200
+        }
+      },
+      "HIGH_R": {
+        "samples": 600,
+        "meta_rows": 600,
+        "shards": 6,
+        "sample_shapes": [
+          [
+            10000,
+            6
+          ]
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "channel_names": [
+          [
+            "Va",
+            "Vb",
+            "Vc",
+            "Ia",
+            "Ib",
+            "Ic"
+          ]
+        ],
+        "duration_sec": 0.2,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -9836.208,
+        "v_max_v": 9947.985,
+        "i_min_a": -679.103,
+        "i_max_a": 676.544,
+        "v_rms_mean_v": 6025.009,
+        "i_rms_mean_a": 255.61,
+        "fault_location_non_null": 600,
+        "fault_location_km_range": [
+          0.1021,
+          9.8921
+        ],
+        "fault_resistance_non_null": 600,
+        "fault_resistance_ohm_range": [
+          100.461,
+          995.3856
+        ],
+        "high_r_threshold_compliant_count": 600,
+        "subtypes": {
+          "HIGH_R_B": 224,
+          "HIGH_R_A": 195,
+          "HIGH_R_C": 181
+        }
+      }
+    }
+  },
+  "imported_dataset": {
+    "source_path": "datasets\\imported",
+    "total_samples": 7200,
+    "meta_rows": 7200,
+    "unique_sample_ids": 7200,
+    "unique_scenario_ids": 7200,
+    "layout": "(N, C, T)",
+    "time_points_per_sample": 1000,
+    "sampling_rate_hz": 50000.0,
+    "nominal_frequency_hz": 50.0,
+    "cable_length_km": 10.0,
+    "expected_channels": [
+      "Va",
+      "Vb",
+      "Vc",
+      "Ia",
+      "Ib",
+      "Ic"
+    ],
+    "metadata_columns": [
+      "sample_id",
+      "scenario_id",
+      "fault_class",
+      "location_km",
+      "fault_resistance_ohm",
+      "load_scale",
+      "fault_inception_angle_rad",
+      "sampling_frequency_hz",
+      "frequency_hz",
+      "cable_length_km",
+      "n_time_points",
+      "duration_seconds",
+      "signal_model",
+      "split"
+    ],
+    "signal_models": [
+      "simplified_signal_level_prototype"
+    ],
+    "critical_limitation_note": "Illustrative signal-level prototype, not MATLAB/Simulink output or a validated distributed-parameter cable simulation. Do not use for claims of physical validity or real-world accuracy.",
+    "total_nan": 0,
+    "total_inf": 0,
+    "total_flatline_samples": 0,
+    "total_zero_samples": 0,
+    "per_class": {
+      "HEALTHY": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "sample_shape": [
+          6,
+          1000
+        ],
+        "dtype": "float32",
+        "channel_names": [
+          "Va",
+          "Vb",
+          "Vc",
+          "Ia",
+          "Ib",
+          "Ic"
+        ],
+        "duration_sec": 0.02,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -6670.398,
+        "v_max_v": 6670.789,
+        "i_min_a": -256.944,
+        "i_max_a": 257.343,
+        "v_rms_mean_v": 4490.217,
+        "i_rms_mean_a": 127.836,
+        "fault_location_non_null": 0,
+        "fault_location_km_range": null,
+        "fault_resistance_non_null": 0,
+        "fault_resistance_ohm_range": null,
+        "high_r_threshold_compliant_count": 0,
+        "argmax_current_phase_counts_abc": [
+          401,
+          393,
+          406
+        ],
+        "argmin_voltage_phase_counts_abc": [
+          392,
+          413,
+          395
+        ]
+      },
+      "LG": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "sample_shape": [
+          6,
+          1000
+        ],
+        "dtype": "float32",
+        "channel_names": [
+          "Va",
+          "Vb",
+          "Vc",
+          "Ia",
+          "Ib",
+          "Ic"
+        ],
+        "duration_sec": 0.02,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -6443.682,
+        "v_max_v": 6448.793,
+        "i_min_a": -661.871,
+        "i_max_a": 667.094,
+        "v_rms_mean_v": 4010.646,
+        "i_rms_mean_a": 213.097,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.0514,
+          9.9463
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1646,
+          19.9934
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "argmax_current_phase_counts_abc": [
+          1200,
+          0,
+          0
+        ],
+        "argmin_voltage_phase_counts_abc": [
+          1200,
+          0,
+          0
+        ]
+      },
+      "LL": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "sample_shape": [
+          6,
+          1000
+        ],
+        "dtype": "float32",
+        "channel_names": [
+          "Va",
+          "Vb",
+          "Vc",
+          "Ia",
+          "Ib",
+          "Ic"
+        ],
+        "duration_sec": 0.02,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -6453.512,
+        "v_max_v": 6439.878,
+        "i_min_a": -692.921,
+        "i_max_a": 688.69,
+        "v_rms_mean_v": 3652.407,
+        "i_rms_mean_a": 267.65,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.0865,
+          9.9414
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1001,
+          19.9417
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "argmax_current_phase_counts_abc": [
+          595,
+          605,
+          0
+        ],
+        "argmin_voltage_phase_counts_abc": [
+          596,
+          604,
+          0
+        ]
+      },
+      "LLG": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "sample_shape": [
+          6,
+          1000
+        ],
+        "dtype": "float32",
+        "channel_names": [
+          "Va",
+          "Vb",
+          "Vc",
+          "Ia",
+          "Ib",
+          "Ic"
+        ],
+        "duration_sec": 0.02,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -6483.816,
+        "v_max_v": 6500.774,
+        "i_min_a": -672.606,
+        "i_max_a": 667.466,
+        "v_rms_mean_v": 3648.445,
+        "i_rms_mean_a": 269.076,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.0556,
+          9.9465
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1135,
+          19.9398
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "argmax_current_phase_counts_abc": [
+          563,
+          637,
+          0
+        ],
+        "argmin_voltage_phase_counts_abc": [
+          613,
+          587,
+          0
+        ]
+      },
+      "LLL": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "sample_shape": [
+          6,
+          1000
+        ],
+        "dtype": "float32",
+        "channel_names": [
+          "Va",
+          "Vb",
+          "Vc",
+          "Ia",
+          "Ib",
+          "Ic"
+        ],
+        "duration_sec": 0.02,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -5199.644,
+        "v_max_v": 5179.461,
+        "i_min_a": -677.608,
+        "i_max_a": 675.835,
+        "v_rms_mean_v": 3236.554,
+        "i_rms_mean_a": 315.213,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.0623,
+          9.9268
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          0.1066,
+          19.9976
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "argmax_current_phase_counts_abc": [
+          109,
+          555,
+          536
+        ],
+        "argmin_voltage_phase_counts_abc": [
+          291,
+          432,
+          477
+        ]
+      },
+      "HIGH_R": {
+        "samples": 1200,
+        "meta_rows": 1200,
+        "sample_shape": [
+          6,
+          1000
+        ],
+        "dtype": "float32",
+        "channel_names": [
+          "Va",
+          "Vb",
+          "Vc",
+          "Ia",
+          "Ib",
+          "Ic"
+        ],
+        "duration_sec": 0.02,
+        "nan_count": 0,
+        "inf_count": 0,
+        "flatline_samples": 0,
+        "zero_samples": 0,
+        "v_min_v": -6652.998,
+        "v_max_v": 6650.24,
+        "i_min_a": -362.053,
+        "i_max_a": 363.956,
+        "v_rms_mean_v": 4402.801,
+        "i_rms_mean_a": 140.257,
+        "fault_location_non_null": 1200,
+        "fault_location_km_range": [
+          0.0523,
+          9.931
+        ],
+        "fault_resistance_non_null": 1200,
+        "fault_resistance_ohm_range": [
+          20.0964,
+          99.9659
+        ],
+        "high_r_threshold_compliant_count": 0,
+        "argmax_current_phase_counts_abc": [
+          409,
+          422,
+          369
+        ],
+        "argmin_voltage_phase_counts_abc": [
+          409,
+          422,
+          369
+        ]
+      }
+    }
+  },
+  "recommended_resolutions": [
+    "Option A (Recommended for physical fidelity): Do not merge the signal-level prototype dataset; instead generate the remaining 600 HIGH_R samples (or scale up all 6 classes) using `python -m data_generation.generate_HIGH_R --samples 1200` so all 7,200+ samples share identical python_pi_cascade physics, 50 kHz / 0.2s duration, symmetric phases, and >= 100 ohm HIGH_R semantics.",
+    "Option B (If prototyping merge is explicitly desired): Define explicit harmonization rules \u2014 e.g., drop or re-label imported [20, 100) ohm HIGH_R samples, rescale prototype voltage/current magnitudes or fit domain-aware normalization, and resample/pad 1000-point imported windows to 1024 points without pre-fault onset."
+  ]
+}

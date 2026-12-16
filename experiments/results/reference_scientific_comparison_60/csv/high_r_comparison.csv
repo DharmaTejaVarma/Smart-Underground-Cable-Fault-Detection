@@ -1,0 +1,9 @@
+head_name,split_name,positive_label,num_samples,num_positive_true,num_positive_pred,accuracy,precision,recall,f1_score,confusion_matrix_2x2,roc_auc
+high_r_detection,test,HIGH_R,12,2,2,1.0,1.0,1.0,1.0,"[[10, 0], [0, 2]]",1.0
+high_r_detection,test,HIGH_R,12,2,1,0.916667,1.0,0.5,0.666667,"[[10, 0], [1, 1]]",0.55
+high_r_detection,test,HIGH_R,12,2,2,1.0,1.0,1.0,1.0,"[[10, 0], [0, 2]]",1.0
+high_r_detection,test,HIGH_R,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.45
+high_r_detection,test,HIGH_R,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.75
+high_r_detection,test,HIGH_R,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.35
+high_r_detection,test,HIGH_R,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.55
+high_r_detection,test,HIGH_R,12,2,0,0.833333,0.0,0.0,0.0,"[[10, 0], [2, 0]]",0.7

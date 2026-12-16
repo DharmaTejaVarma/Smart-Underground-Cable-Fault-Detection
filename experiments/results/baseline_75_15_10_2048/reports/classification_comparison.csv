@@ -1,0 +1,5 @@
+model,split,num_samples,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1
+random_forest_classifier,val,1094,0.987203,0.987091,0.987319,0.987091,0.987143,0.987201
+random_forest_classifier,test,727,0.984869,0.984825,0.985323,0.984825,0.984846,0.984863
+svm_classifier,val,1094,0.946069,0.945372,0.949432,0.945372,0.945591,0.945706
+svm_classifier,test,727,0.942228,0.942237,0.943017,0.942237,0.942066,0.941998

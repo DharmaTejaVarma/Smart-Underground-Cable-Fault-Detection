@@ -1,0 +1,9 @@
+model_name,model_family,total_parameters,trainable_parameters,model_complexity_note,artifact_size_bytes,artifact_size_mb,inference_device,single_sample_latency_ms,batch_inference_ms,batch_size_tested
+rf_baseline,traditional_ml,,,Random Forest Classifier + RF Distance Regressor,0,0.0,cpu,110.1489,207.1908,12
+svm_baseline,traditional_ml,,,SVM (RBF) Classifier + RF Distance Regressor,0,0.0,cpu,36.6429,295.0794,12
+rf_svm_ensemble_baseline,traditional_ml,,,Soft-Vote RF + SVM Ensemble + RF Distance Regressor,0,0.0,cpu,54.9817,334.9087,12
+1d_cnn,deep_learning,70599.0,70599.0,"CNN=True, BiLSTM=False, SE=False, AuxHeads=False",300981,0.287,cpu,1.9628,8.3741,12
+bilstm_only,deep_learning,170195.0,170195.0,"CNN=False, BiLSTM=True, SE=False, AuxHeads=False",697589,0.6653,cpu,13.2702,46.1744,12
+cnn_bilstm,deep_learning,223187.0,223187.0,"CNN=True, BiLSTM=True, SE=False, AuxHeads=False",916853,0.8744,cpu,15.5363,66.895,12
+cnn_bilstm_se,deep_learning,239859.0,239859.0,"CNN=True, BiLSTM=True, SE=True, AuxHeads=False",984885,0.9393,cpu,15.4717,79.8119,12
+full_cnn_bilstm_se_multitask,deep_learning,256757.0,256757.0,"CNN=True, BiLSTM=True, SE=True, AuxHeads=True",1056053,1.0071,cpu,16.6064,65.1513,12

@@ -1,0 +1,26 @@
+{
+  "resolution_strategy": "Option A - Quarantined incompatible 7,200 prototype samples; completed existing 6,600 dataset to 7,200 physics-solver samples via python_pi_cascade.",
+  "merge_executed": false,
+  "incompatible_imported_dataset": {
+    "path": "D:/Final_year_projects/Smart Underground Cable Fault Detection/datasets/imported",
+    "total_samples": 7200,
+    "quarantined_reason": "HIGH_R threshold conflict ([20.1, 99.97] ohm vs >= 100 ohm), 10x lower fault current scale, and 1000-sample zero-prefault layout."
+  },
+  "active_dataset": {
+    "dataset_name": "underground_cable_fault_11kv",
+    "dataset_version": "v1.0.0",
+    "existing_initial_samples": 6600,
+    "additional_high_r_generated": 600,
+    "accepted_raw_samples": 7200,
+    "rejected_raw_samples": 0,
+    "split_sizes": {
+      "train": 5040,
+      "val": 1081,
+      "test": 1092
+    },
+    "leakage_check_passed": true,
+    "split_leakage_count": 0,
+    "random_seed": 42
+  },
+  "generated_at_utc": "2026-12-16T09:17:34.287691+00:00"
+}

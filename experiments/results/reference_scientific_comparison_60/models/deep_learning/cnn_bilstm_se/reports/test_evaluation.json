@@ -1,0 +1,239 @@
+{
+  "model_name": "cnn_bilstm_se",
+  "split_name": "test",
+  "num_samples": 12,
+  "loss_metrics": {
+    "total_loss": 4.120636,
+    "fault_class_loss": 1.916382,
+    "distance_loss": 2.204255,
+    "high_r_loss": 0.43502,
+    "cable_health_loss": 0.353972,
+    "num_samples": 12.0,
+    "num_fault_samples": 10.0,
+    "num_healthy_samples": 2.0
+  },
+  "classification": {
+    "model_name": "cnn_bilstm_se",
+    "split_name": "test",
+    "num_samples": 12,
+    "accuracy": 0.166667,
+    "balanced_accuracy": 0.166667,
+    "macro_precision": 0.088889,
+    "macro_recall": 0.166667,
+    "macro_f1": 0.114286,
+    "weighted_f1": 0.114286,
+    "class_labels": [
+      "HEALTHY",
+      "LG",
+      "LL",
+      "LLG",
+      "LLL",
+      "HIGH_R"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_class_metrics": {
+      "HEALTHY": {
+        "precision": 0.333333,
+        "recall": 0.5,
+        "f1_score": 0.4,
+        "support": 2.0
+      },
+      "LG": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 2.0
+      },
+      "LL": {
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1_score": 0.285714,
+        "support": 2.0
+      },
+      "LLG": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 2.0
+      },
+      "LLL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 2.0
+      },
+      "HIGH_R": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 2.0
+      }
+    }
+  },
+  "localization_oracle_masked": {
+    "model_name": "cnn_bilstm_se",
+    "split_name": "test",
+    "num_total_samples": 12,
+    "num_faulted_samples": 10,
+    "num_healthy_excluded": 2,
+    "healthy_handling_policy": "Healthy samples excluded from distance loss during training and oracle-masked in localization evaluation.",
+    "mae_km": 2.652377,
+    "rmse_km": 3.022651,
+    "median_abs_error_km": 2.643647,
+    "max_error_km": 4.597211,
+    "mape_pct": 248.8308,
+    "r2_score": -0.118499,
+    "per_fault_class_mae_km": {
+      "LG": 3.273959,
+      "LL": 2.229848,
+      "LLG": 2.781201,
+      "LLL": 1.653721,
+      "HIGH_R": 3.323157
+    }
+  },
+  "localization_end_to_end": {
+    "num_true_faults": 10,
+    "num_detected_faults": 8,
+    "missed_fault_count": 2,
+    "false_alarm_on_healthy_count": 1,
+    "healthy_vs_fault_detection_accuracy": 0.75,
+    "regression_metrics": {
+      "model_name": "cnn_bilstm_se_end_to_end",
+      "split_name": "test",
+      "num_total_samples": 8,
+      "num_faulted_samples": 8,
+      "num_healthy_excluded": 0,
+      "healthy_handling_policy": "Evaluated on true faults that were also detected as faults.",
+      "mae_km": 2.484682,
+      "rmse_km": 2.872956,
+      "median_abs_error_km": 2.643647,
+      "max_error_km": 4.298164,
+      "mape_pct": 42.5544,
+      "r2_score": -0.465804,
+      "per_fault_class_mae_km": {
+        "LG": 3.273959,
+        "LL": 2.229848,
+        "LLG": 2.781201,
+        "LLL": 1.653721
+      }
+    }
+  },
+  "high_r_detection": {
+    "head_name": "high_r_detection",
+    "split_name": "test",
+    "positive_label": "HIGH_R",
+    "num_samples": 12,
+    "num_positive_true": 2,
+    "num_positive_pred": 0,
+    "accuracy": 0.833333,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "confusion_matrix_2x2": [
+      [
+        10,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "roc_auc": 0.55
+  },
+  "cable_health_classification": {
+    "head_name": "cable_health_classification",
+    "split_name": "test",
+    "positive_label": "HEALTHY",
+    "num_samples": 12,
+    "num_positive_true": 2,
+    "num_positive_pred": 0,
+    "accuracy": 0.833333,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "confusion_matrix_2x2": [
+      [
+        10,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "roc_auc": 0.75
+  },
+  "cable_fault_detection": {
+    "head_name": "cable_fault_detection",
+    "split_name": "test",
+    "positive_label": "FAULTED",
+    "num_samples": 12,
+    "num_positive_true": 10,
+    "num_positive_pred": 12,
+    "accuracy": 0.833333,
+    "precision": 0.833333,
+    "recall": 1.0,
+    "f1_score": 0.909091,
+    "confusion_matrix_2x2": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "roc_auc": 0.75
+  }
+}

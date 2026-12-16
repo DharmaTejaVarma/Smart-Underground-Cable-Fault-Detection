@@ -1,0 +1,139 @@
+# ==============================================================================
+# Smart Underground Cable Fault Detection and Localization Configuration
+# ==============================================================================
+
+project:
+  name: "Smart Underground Cable Fault Detection"
+  full_title: "Smart Underground Cable Fault Detection and Localization Using AI-Based Synthetic Dataset Generation and Deep Learning"
+  version: "1.0.0"
+  phase: "Phase 12 - Final Integration, Testing and Documentation"
+  environment: "development"
+
+cable:
+  default_profile_name: "XLPE-11kV-Reference-10km"
+  cable_type: "XLPE"
+  rated_voltage_kv: 11.0
+  nominal_frequency_hz: 50.0
+  length_km: 10.0
+  conductor_material: "copper"
+  cross_section_mm2: 240.0
+  resistance_ohm_per_km: 0.32
+  inductance_mh_per_km: 0.38
+  capacitance_uf_per_km: 0.21
+  conductance_s_per_km: 0.000001
+  propagation_velocity_m_per_us: 111.95
+  soil_resistivity_ohm_m: 100.0
+  burial_depth_m: 1.2
+  zero_sequence_factor_r: 2.5
+  zero_sequence_factor_l: 2.5
+  zero_sequence_factor_c: 0.6
+
+simulation:
+  adapter: "auto"
+  sampling_rate_hz: 50000.0
+  duration_sec: 0.2
+  pre_fault_duration_sec: 0.04
+  num_pi_sections: 20
+  measurement_end: "sending"
+  source_resistance_ohm: 0.5
+  source_inductance_mh: 5.0
+  load_power_mw: 5.0
+  load_power_factor: 0.90
+  fault_types:
+    - "HEALTHY"
+    - "LG"
+    - "LL"
+    - "LLG"
+    - "LLL"
+    - "HIGH_R"
+  fault_resistance_ohm_range: [0.1, 100.0]
+  high_r_resistance_ohm_range: [100.0, 1000.0]
+  fault_location_km_range: [0.1, 9.9]
+  inception_angle_deg_range: [0.0, 360.0]
+  snr_db_range: [20.0, 45.0]
+  random_seed: 42
+  matlab_model_path: null
+  artifacts_dir: "data/artifacts/simulations"
+
+dataset:
+  raw_dir: "data/raw"
+  synthetic_dir: "data/synthetic"
+  scenarios_dir: "data/synthetic/scenarios"
+  processed_dir: "data/processed"
+  artifacts_dir: "data/artifacts"
+  total_samples: 12000
+  train_ratio: 0.75
+  val_ratio: 0.15
+  test_ratio: 0.10
+  file_format: "parquet"
+  normalization_method: "z_score"
+  window_size_samples: 1024
+  stride_samples: 256
+  stratify_by: "fault_type"
+  load_power_mw_range: [1.0, 10.0]
+  load_power_factor_range: [0.80, 0.98]
+  resistance_sampling: "log_uniform"
+  cable_variation_pct: 0.05
+
+model:
+  architecture: "multitask_1d_cnn_bilstm_se"
+  framework: "pytorch"
+  device: "auto"
+  input_layout: "btc"
+  input_channels: 6
+  sequence_length: 1024
+  num_fault_classes: 6
+  tasks:
+    - "fault_classification"
+    - "fault_localization"
+    - "high_r_detection"
+    - "cable_health_classification"
+  hidden_dim: 128
+  cnn_channels: [32, 64, 128]
+  cnn_kernel_sizes: [7, 5, 3]
+  cnn_pool_size: 2
+  bilstm_hidden_dim: 64
+  bilstm_num_layers: 2
+  se_reduction_ratio: 8
+  fusion_dim: 128
+  head_hidden_dim: 64
+  dropout_rate: 0.2
+  batch_size: 64
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 8
+  classification_loss_weight: 1.0
+  localization_loss_weight: 1.0
+  high_r_loss_weight: 0.5
+  health_loss_weight: 0.5
+  distance_loss_type: "smooth_l1"
+  checkpoint_dir: "data/artifacts/checkpoints"
+  experiments_dir: "experiments/results"
+
+database:
+  url: "sqlite:///./database/cable_fault.db"
+  echo: false
+  pool_pre_ping: true
+  enable_wal_mode: true
+
+logging:
+  level: "INFO"
+  format: "structured"
+  log_dir: "logs"
+  log_file: "app.log"
+  max_bytes: 10485760
+  backup_count: 5
+
+api:
+  title: "Smart Underground Cable Fault Detection API"
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://localhost:8501"
+    - "http://127.0.0.1:8501"
+
+ui:
+  page_title: "Smart Underground Cable Fault Detection"
+  api_base_url: "http://127.0.0.1:8000"
+  refresh_interval_sec: 30

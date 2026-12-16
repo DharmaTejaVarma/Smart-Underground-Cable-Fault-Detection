@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scientific Comparison Report - reference_scientific_comparison_60</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 28px auto; max-width: 1200px; color: #1e293b; line-height: 1.5; }
+  h1, h2 { color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; }
+  .callout { background: #fef3c7; border-left: 4px solid #d97706; padding: 12px 16px; margin: 16px 0; }
+  .data-table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 14px 0; }
+  .data-table th, .data-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  .data-table th { background: #f1f5f9; }
+  img { max-width: 100%; border: 1px solid #e2e8f0; margin: 12px 0; }
+</style>
+</head>
+<body>
+<h1>Phase 10 Scientific Model Comparison Report: reference_scientific_comparison_60</h1>
+<p><strong>Dataset:</strong> reference_cable_60 (v1.0.0) &bull;
+<strong>Waveform Source:</strong> raw &bull;
+<strong>Splits:</strong> train=36, val=12, test=12</p>
+<p><strong>Split Signature (SHA-256):</strong> <code>758bbcd97f86f3b3eacc69a885cb637c5d9b1f3d65062a9cd72b5042b34ea89f</code></p>
+<div class="callout"><strong>Scientific Integrity Notice:</strong> Baseline metrics are evaluated on this project's synthetic Python pi-cascade dataset and scenario-grouped split. They do NOT reproduce the base paper's original dataset or exact published numbers unless identical source data and evaluation protocols are used.</div>
+<h2>1. Unified Test Comparison Table</h2>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model_name</th>
+      <th>model_family</th>
+      <th>description</th>
+      <th>high_r_eval_source</th>
+      <th>health_eval_source</th>
+      <th>accuracy</th>
+      <th>balanced_accuracy</th>
+      <th>macro_precision</th>
+      <th>macro_recall</th>
+      <th>macro_f1</th>
+      <th>weighted_f1</th>
+      <th>mae_km</th>
+      <th>rmse_km</th>
+      <th>r2_score</th>
+      <th>max_error_km</th>
+      <th>median_abs_error_km</th>
+      <th>e2e_mae_km</th>
+      <th>high_r_precision</th>
+      <th>high_r_recall</th>
+      <th>high_r_f1</th>
+      <th>cable_health_precision</th>
+      <th>cable_health_recall</th>
+      <th>cable_health_f1</th>
+      <th>fault_detection_precision</th>
+      <th>fault_detection_recall</th>
+      <th>fault_detection_f1</th>
+      <th>total_parameters</th>
+      <th>artifact_size_mb</th>
+      <th>single_sample_latency_ms</th>
+      <th>batch_inference_ms</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>rf_baseline</td>
+      <td>traditional_ml</td>
+      <td>Random Forest Classifier + RF Distance Regressor</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.666667</td>
+      <td>0.666667</td>
+      <td>0.583333</td>
+      <td>0.666667</td>
+      <td>0.611111</td>
+      <td>0.611111</td>
+      <td>2.217673</td>
+      <td>2.636226</td>
+      <td>0.149205</td>
+      <td>3.985737</td>
+      <td>2.691198</td>
+      <td>2.217673</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+      <td>0.0000</td>
+      <td>110.1489</td>
+      <td>207.1908</td>
+    </tr>
+    <tr>
+      <td>svm_baseline</td>
+      <td>traditional_ml</td>
+      <td>SVM (RBF) Classifier + RF Distance Regressor</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.500000</td>
+      <td>0.500000</td>
+      <td>0.458333</td>
+      <td>0.500000</td>
+      <td>0.444444</td>
+      <td>0.444444</td>
+      <td>2.217673</td>
+      <td>2.636226</td>
+      <td>0.149205</td>
+      <td>3.985737</td>
+      <td>2.691198</td>
+      <td>2.217673</td>
+      <td>1.0</td>
+      <td>0.5</td>
+      <td>0.666667</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+      <td>0.0000</td>
+      <td>36.6429</td>
+      <td>295.0794</td>
+    </tr>
+    <tr>
+      <td>rf_svm_ensemble_baseline</td>
+      <td>traditional_ml</td>
+      <td>Soft-Vote RF + SVM Ensemble + RF Distance Regressor</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.666667</td>
+      <td>0.666667</td>
+      <td>0.583333</td>
+      <td>0.666667</td>
+      <td>0.611111</td>
+      <td>0.611111</td>
+      <td>2.217673</td>
+      <td>2.636226</td>
+      <td>0.149205</td>
+      <td>3.985737</td>
+      <td>2.691198</td>
+      <td>2.217673</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+      <td>0.0000</td>
+      <td>54.9817</td>
+      <td>334.9087</td>
+    </tr>
+    <tr>
+      <td>1d_cnn</td>
+      <td>deep_learning</td>
+      <td>Branch A (1D-CNN only), 2 core heads (6-class + masked distance)</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.166667</td>
+      <td>0.166667</td>
+      <td>0.055556</td>
+      <td>0.166667</td>
+      <td>0.083333</td>
+      <td>0.083333</td>
+      <td>2.600456</td>
+      <td>2.910858</td>
+      <td>-0.037293</td>
+      <td>4.231622</td>
+      <td>2.729520</td>
+      <td>2.595900</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.800000</td>
+      <td>0.8</td>
+      <td>0.800000</td>
+      <td>70599.0</td>
+      <td>0.2870</td>
+      <td>1.9628</td>
+      <td>8.3741</td>
+    </tr>
+    <tr>
+      <td>bilstm_only</td>
+      <td>deep_learning</td>
+      <td>Branch B (Bi-LSTM only, for CNN ablation), 2 core heads</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.250000</td>
+      <td>0.250000</td>
+      <td>0.144444</td>
+      <td>0.250000</td>
+      <td>0.180952</td>
+      <td>0.180952</td>
+      <td>2.703211</td>
+      <td>3.072475</td>
+      <td>-0.155677</td>
+      <td>4.607401</td>
+      <td>2.918694</td>
+      <td>2.767689</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.833333</td>
+      <td>1.0</td>
+      <td>0.909091</td>
+      <td>170195.0</td>
+      <td>0.6653</td>
+      <td>13.2702</td>
+      <td>46.1744</td>
+    </tr>
+    <tr>
+      <td>cnn_bilstm</td>
+      <td>deep_learning</td>
+      <td>CNN + Bi-LSTM fused without SE attention, 2 core heads</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.166667</td>
+      <td>0.166667</td>
+      <td>0.066667</td>
+      <td>0.166667</td>
+      <td>0.095238</td>
+      <td>0.095238</td>
+      <td>2.648481</td>
+      <td>2.973119</td>
+      <td>-0.082142</td>
+      <td>4.196612</td>
+      <td>2.803444</td>
+      <td>2.324730</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.833333</td>
+      <td>1.0</td>
+      <td>0.909091</td>
+      <td>223187.0</td>
+      <td>0.8744</td>
+      <td>15.5363</td>
+      <td>66.8950</td>
+    </tr>
+    <tr>
+      <td>cnn_bilstm_se</td>
+      <td>deep_learning</td>
+      <td>CNN + Bi-LSTM + SE Attention fusion, 2 core heads</td>
+      <td>6_class_derived</td>
+      <td>6_class_derived</td>
+      <td>0.166667</td>
+      <td>0.166667</td>
+      <td>0.088889</td>
+      <td>0.166667</td>
+      <td>0.114286</td>
+      <td>0.114286</td>
+      <td>2.652377</td>
+      <td>3.022651</td>
+      <td>-0.118499</td>
+      <td>4.597211</td>
+      <td>2.643647</td>
+      <td>2.484682</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.833333</td>
+      <td>1.0</td>
+      <td>0.909091</td>
+      <td>239859.0</td>
+      <td>0.9393</td>
+      <td>15.4717</td>
+      <td>79.8119</td>
+    </tr>
+    <tr>
+      <td>full_cnn_bilstm_se_multitask</td>
+      <td>deep_learning</td>
+      <td>Full CNN + Bi-LSTM + SE Multi-Task (6-class + distance + High-R + health)</td>
+      <td>dedicated_auxiliary_head</td>
+      <td>dedicated_auxiliary_head</td>
+      <td>0.166667</td>
+      <td>0.166667</td>
+      <td>0.066667</td>
+      <td>0.166667</td>
+      <td>0.095238</td>
+      <td>0.095238</td>
+      <td>2.632512</td>
+      <td>3.029881</td>
+      <td>-0.123856</td>
+      <td>4.546838</td>
+      <td>2.662382</td>
+      <td>2.391105</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.800000</td>
+      <td>0.8</td>
+      <td>0.800000</td>
+      <td>256757.0</td>
+      <td>1.0071</td>
+      <td>16.6064</td>
+      <td>65.1513</td>
+    </tr>
+  </tbody>
+</table>
+<img src="../figures/model_comparison_overview.png" alt="Model Comparison Overview">
+<h2>2. Confusion Matrices & Predicted vs Actual Distance</h2>
+<img src="../figures/confusion_matrices_grid.png" alt="Confusion Matrices">
+<img src="../figures/prediction_vs_actual_distance.png" alt="Predicted vs Actual Distance">
+<h2>3. Error Analysis Across Fault Distance Ranges</h2>
+<img src="../figures/distance_range_errors.png" alt="Distance Range Errors">
+<h2>4. Ablation Study Contributions</h2>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>component_tested</th>
+      <th>baseline_variant</th>
+      <th>augmented_variant</th>
+      <th>delta_accuracy</th>
+      <th>delta_macro_f1</th>
+      <th>delta_localization_mae_km</th>
+      <th>delta_localization_rmse_km</th>
+      <th>delta_high_r_f1</th>
+      <th>delta_cable_health_f1</th>
+      <th>delta_parameters</th>
+      <th>delta_single_sample_latency_ms</th>
+      <th>observed_interpretation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CNN Branch</td>
+      <td>bilstm_only</td>
+      <td>cnn_bilstm</td>
+      <td>-0.083333</td>
+      <td>-0.085714</td>
+      <td>-0.054730</td>
+      <td>-0.099356</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>52992</td>
+      <td>2.2661</td>
+      <td>Adding CNN Branch (bilstm_only -&gt; cnn_bilstm): Macro-F1 delta -0.0857 (decreased), MAE delta -0.0547 km (improved).</td>
+    </tr>
+    <tr>
+      <td>Bi-LSTM Branch</td>
+      <td>1d_cnn</td>
+      <td>cnn_bilstm</td>
+      <td>0.000000</td>
+      <td>0.011905</td>
+      <td>0.048025</td>
+      <td>0.062261</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>152588</td>
+      <td>13.5735</td>
+      <td>Adding Bi-LSTM Branch (1d_cnn -&gt; cnn_bilstm): Macro-F1 delta +0.0119 (improved), MAE delta +0.0480 km (degraded).</td>
+    </tr>
+    <tr>
+      <td>Squeeze-and-Excitation Attention</td>
+      <td>cnn_bilstm</td>
+      <td>cnn_bilstm_se</td>
+      <td>0.000000</td>
+      <td>0.019048</td>
+      <td>0.003896</td>
+      <td>0.049532</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>16672</td>
+      <td>-0.0646</td>
+      <td>Adding Squeeze-and-Excitation Attention (cnn_bilstm -&gt; cnn_bilstm_se): Macro-F1 delta +0.0190 (improved), MAE delta +0.0039 km (degraded).</td>
+    </tr>
+    <tr>
+      <td>Auxiliary Multi-Task Heads</td>
+      <td>cnn_bilstm_se</td>
+      <td>full_cnn_bilstm_se_multitask</td>
+      <td>0.000000</td>
+      <td>-0.019048</td>
+      <td>-0.019865</td>
+      <td>0.007230</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>16898</td>
+      <td>1.1347</td>
+      <td>Adding Auxiliary Multi-Task Heads (cnn_bilstm_se -&gt; full_cnn_bilstm_se_multitask): Macro-F1 delta -0.0190 (decreased), MAE delta -0.0199 km (improved).</td>
+    </tr>
+  </tbody>
+</table>
+<img src="../figures/ablation_contributions.png" alt="Ablation Contributions">
+<h2>5. Base Paper Comparison (~1.6 km Average Location Error Audit)</h2>
+<p>Metric definition equivalence verified: both report arithmetic mean absolute location error in kilometres (km) evaluated on faulted samples along a ~10.0 km cable (10 faulted / 12 total test samples). HOWEVER, dataset equivalence is False: this benchmark evaluates on project-generated Python pi-cascade waveforms ('reference_cable_60'), NOT the base paper's original dataset. Direct claims of superiority over the published paper are prohibited.</p>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model_name</th>
+      <th>observed_mae_km</th>
+      <th>delta_vs_1_6_km</th>
+      <th>lower_error_than_1_6_km_on_local_split</th>
+      <th>comparability_status</th>
+      <th>factual_assessment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>rf_baseline</td>
+      <td>2.217673</td>
+      <td>0.617673</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.2177 km (+0.6177 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>svm_baseline</td>
+      <td>2.217673</td>
+      <td>0.617673</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.2177 km (+0.6177 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>rf_svm_ensemble_baseline</td>
+      <td>2.217673</td>
+      <td>0.617673</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.2177 km (+0.6177 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>1d_cnn</td>
+      <td>2.600456</td>
+      <td>1.000456</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.6005 km (+1.0005 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>bilstm_only</td>
+      <td>2.703211</td>
+      <td>1.103211</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.7032 km (+1.1032 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>cnn_bilstm</td>
+      <td>2.648481</td>
+      <td>1.048481</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.6485 km (+1.0485 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>cnn_bilstm_se</td>
+      <td>2.652377</td>
+      <td>1.052377</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.6524 km (+1.0524 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+    <tr>
+      <td>full_cnn_bilstm_se_multitask</td>
+      <td>2.632512</td>
+      <td>1.032512</td>
+      <td>False</td>
+      <td>MATH_EQUIVALENT_DIFFERENT_DATA</td>
+      <td>Observed MAE = 2.6325 km (+1.0325 km above 1.6 km reference) on local test split; does not outperform 1.6 km reference benchmark.</td>
+    </tr>
+  </tbody>
+</table>
+<h2>6. Key Observed Findings</h2>
+<ul><li>Best 6-class test classification Macro-F1 observed: 'rf_baseline' (Macro-F1=0.6111, Accuracy=0.6667).</li><li>Lowest fault localization test MAE observed: 'rf_baseline' (MAE=2.2177 km, RMSE=2.6362 km).</li><li>Highest High-R detection test F1 observed: 'rf_baseline' (F1=1.0000, Precision=1.0000, Recall=1.0000).</li><li>Fastest single-sample inference latency: '1d_cnn' (1.963 ms/sample).</li><li>Adding CNN Branch (bilstm_only -> cnn_bilstm): Macro-F1 delta -0.0857 (decreased), MAE delta -0.0547 km (improved).</li><li>Adding Bi-LSTM Branch (1d_cnn -> cnn_bilstm): Macro-F1 delta +0.0119 (improved), MAE delta +0.0480 km (degraded).</li><li>Adding Squeeze-and-Excitation Attention (cnn_bilstm -> cnn_bilstm_se): Macro-F1 delta +0.0190 (improved), MAE delta +0.0039 km (degraded).</li><li>Adding Auxiliary Multi-Task Heads (cnn_bilstm_se -> full_cnn_bilstm_se_multitask): Macro-F1 delta -0.0190 (decreased), MAE delta -0.0199 km (improved).</li><li>Metric definition equivalence verified: both report arithmetic mean absolute location error in kilometres (km) evaluated on faulted samples along a ~10.0 km cable (10 faulted / 12 total test samples). HOWEVER, dataset equivalence is False: this benchmark evaluates on project-generated Python pi-cascade waveforms ('reference_cable_60'), NOT the base paper's original dataset. Direct claims of superiority over the published paper are prohibited.</li></ul>
+</body>
+</html>

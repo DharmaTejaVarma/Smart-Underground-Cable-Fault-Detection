@@ -1,0 +1,567 @@
+{
+  "dataset_name": "underground_cable_fault_11kv",
+  "dataset_version": "v1.0.0",
+  "total_samples": 7200,
+  "split_sizes": {
+    "train": 5379,
+    "val": 1094,
+    "test": 727
+  },
+  "all_six_classes_distribution": {
+    "HEALTHY": 1200,
+    "LG": 1200,
+    "LL": 1200,
+    "LLG": 1200,
+    "LLL": 1200,
+    "HIGH_R": 1200
+  },
+  "all_six_classes_percentages": {
+    "HEALTHY": 16.67,
+    "LG": 16.67,
+    "LL": 16.67,
+    "LLG": 16.67,
+    "LLL": 16.67,
+    "HIGH_R": 16.67
+  },
+  "split_breakdown": {
+    "train": {
+      "num_samples": 5379,
+      "percentage_of_total": 74.71,
+      "class_counts": {
+        "HEALTHY": 890,
+        "LG": 898,
+        "LL": 897,
+        "LLG": 898,
+        "LLL": 896,
+        "HIGH_R": 900
+      },
+      "class_percentages": {
+        "HEALTHY": 16.55,
+        "LG": 16.69,
+        "LL": 16.68,
+        "LLG": 16.69,
+        "LLL": 16.66,
+        "HIGH_R": 16.73
+      }
+    },
+    "val": {
+      "num_samples": 1094,
+      "percentage_of_total": 15.19,
+      "class_counts": {
+        "HEALTHY": 188,
+        "LG": 182,
+        "LL": 181,
+        "LLG": 180,
+        "LLL": 184,
+        "HIGH_R": 179
+      },
+      "class_percentages": {
+        "HEALTHY": 17.18,
+        "LG": 16.64,
+        "LL": 16.54,
+        "LLG": 16.45,
+        "LLL": 16.82,
+        "HIGH_R": 16.36
+      }
+    },
+    "test": {
+      "num_samples": 727,
+      "percentage_of_total": 10.1,
+      "class_counts": {
+        "HEALTHY": 122,
+        "LG": 120,
+        "LL": 122,
+        "LLG": 122,
+        "LLL": 120,
+        "HIGH_R": 121
+      },
+      "class_percentages": {
+        "HEALTHY": 16.78,
+        "LG": 16.51,
+        "LL": 16.78,
+        "LLG": 16.78,
+        "LLL": 16.51,
+        "HIGH_R": 16.64
+      }
+    }
+  },
+  "parameter_coverage": {
+    "numeric_parameters": {
+      "fault_location_km": {
+        "count": 6000,
+        "min_value": 0.10165,
+        "max_value": 9.899593,
+        "mean_value": 5.045164,
+        "std_value": 2.816476
+      },
+      "fault_resistance_ohm": {
+        "count": 6000,
+        "min_value": 0.100016,
+        "max_value": 996.718471,
+        "mean_value": 92.108578,
+        "std_value": 192.692794
+      },
+      "ground_resistance_ohm": {
+        "count": 1200,
+        "min_value": 0.103187,
+        "max_value": 99.982005,
+        "mean_value": 13.118149,
+        "std_value": 21.448616
+      },
+      "inception_angle_deg": {
+        "count": 7200,
+        "min_value": 0.044991,
+        "max_value": 359.970879,
+        "mean_value": 180.686194,
+        "std_value": 102.853401
+      },
+      "load_power_mw": {
+        "count": 7200,
+        "min_value": 1.002513,
+        "max_value": 9.999906,
+        "mean_value": 5.496965,
+        "std_value": 2.61583
+      },
+      "load_power_factor": {
+        "count": 7200,
+        "min_value": 0.800019,
+        "max_value": 0.97999,
+        "mean_value": 0.890211,
+        "std_value": 0.052109
+      },
+      "resistance_ohm_per_km": {
+        "count": 7200,
+        "min_value": 0.304008,
+        "max_value": 0.336,
+        "mean_value": 0.319772,
+        "std_value": 0.009276
+      },
+      "inductance_mh_per_km": {
+        "count": 7200,
+        "min_value": 0.361005,
+        "max_value": 0.398989,
+        "mean_value": 0.37983,
+        "std_value": 0.010932
+      },
+      "capacitance_uf_per_km": {
+        "count": 7200,
+        "min_value": 0.199501,
+        "max_value": 0.220497,
+        "mean_value": 0.210011,
+        "std_value": 0.006079
+      }
+    },
+    "healthy_count": 1200,
+    "healthy_null_distance_verified": true,
+    "healthy_null_resistance_verified": true
+  },
+  "per_split_parameter_coverage": {
+    "train": {
+      "numeric_parameters": {
+        "fault_location_km": {
+          "count": 4489,
+          "min_value": 0.10165,
+          "max_value": 9.899593,
+          "mean_value": 5.042345,
+          "std_value": 2.844149
+        },
+        "fault_resistance_ohm": {
+          "count": 4489,
+          "min_value": 0.100016,
+          "max_value": 996.718471,
+          "mean_value": 93.107535,
+          "std_value": 193.113299
+        },
+        "ground_resistance_ohm": {
+          "count": 898,
+          "min_value": 0.103187,
+          "max_value": 99.982005,
+          "mean_value": 13.465596,
+          "std_value": 21.747363
+        },
+        "inception_angle_deg": {
+          "count": 5379,
+          "min_value": 0.044991,
+          "max_value": 359.948715,
+          "mean_value": 184.056119,
+          "std_value": 102.801298
+        },
+        "load_power_mw": {
+          "count": 5379,
+          "min_value": 1.00514,
+          "max_value": 9.999906,
+          "mean_value": 5.440218,
+          "std_value": 2.586866
+        },
+        "load_power_factor": {
+          "count": 5379,
+          "min_value": 0.800029,
+          "max_value": 0.97999,
+          "mean_value": 0.890184,
+          "std_value": 0.052046
+        },
+        "resistance_ohm_per_km": {
+          "count": 5379,
+          "min_value": 0.304008,
+          "max_value": 0.336,
+          "mean_value": 0.319801,
+          "std_value": 0.009302
+        },
+        "inductance_mh_per_km": {
+          "count": 5379,
+          "min_value": 0.361009,
+          "max_value": 0.398989,
+          "mean_value": 0.379806,
+          "std_value": 0.010917
+        },
+        "capacitance_uf_per_km": {
+          "count": 5379,
+          "min_value": 0.199501,
+          "max_value": 0.220491,
+          "mean_value": 0.210041,
+          "std_value": 0.006091
+        }
+      },
+      "healthy_count": 890,
+      "healthy_null_distance_verified": true,
+      "healthy_null_resistance_verified": true
+    },
+    "val": {
+      "numeric_parameters": {
+        "fault_location_km": {
+          "count": 906,
+          "min_value": 0.101718,
+          "max_value": 9.892478,
+          "mean_value": 4.980294,
+          "std_value": 2.696758
+        },
+        "fault_resistance_ohm": {
+          "count": 906,
+          "min_value": 0.100484,
+          "max_value": 992.858352,
+          "mean_value": 89.396979,
+          "std_value": 192.683566
+        },
+        "ground_resistance_ohm": {
+          "count": 180,
+          "min_value": 0.104405,
+          "max_value": 99.148854,
+          "mean_value": 12.145195,
+          "std_value": 20.970228
+        },
+        "inception_angle_deg": {
+          "count": 1094,
+          "min_value": 0.856162,
+          "max_value": 359.859488,
+          "mean_value": 174.838485,
+          "std_value": 102.73356
+        },
+        "load_power_mw": {
+          "count": 1094,
+          "min_value": 1.002513,
+          "max_value": 9.981551,
+          "mean_value": 5.686046,
+          "std_value": 2.642871
+        },
+        "load_power_factor": {
+          "count": 1094,
+          "min_value": 0.800119,
+          "max_value": 0.979402,
+          "mean_value": 0.889406,
+          "std_value": 0.05205
+        },
+        "resistance_ohm_per_km": {
+          "count": 1094,
+          "min_value": 0.304014,
+          "max_value": 0.335989,
+          "mean_value": 0.319552,
+          "std_value": 0.009107
+        },
+        "inductance_mh_per_km": {
+          "count": 1094,
+          "min_value": 0.361005,
+          "max_value": 0.398961,
+          "mean_value": 0.3798,
+          "std_value": 0.010932
+        },
+        "capacitance_uf_per_km": {
+          "count": 1094,
+          "min_value": 0.199508,
+          "max_value": 0.220447,
+          "mean_value": 0.209991,
+          "std_value": 0.006012
+        }
+      },
+      "healthy_count": 188,
+      "healthy_null_distance_verified": true,
+      "healthy_null_resistance_verified": true
+    },
+    "test": {
+      "numeric_parameters": {
+        "fault_location_km": {
+          "count": 605,
+          "min_value": 0.164428,
+          "max_value": 9.881805,
+          "mean_value": 5.163222,
+          "std_value": 2.781792
+        },
+        "fault_resistance_ohm": {
+          "count": 605,
+          "min_value": 0.100201,
+          "max_value": 995.198434,
+          "mean_value": 88.75716,
+          "std_value": 189.479407
+        },
+        "ground_resistance_ohm": {
+          "count": 122,
+          "min_value": 0.106134,
+          "max_value": 88.729848,
+          "mean_value": 11.996213,
+          "std_value": 19.785152
+        },
+        "inception_angle_deg": {
+          "count": 727,
+          "min_value": 0.286694,
+          "max_value": 359.970879,
+          "mean_value": 164.552172,
+          "std_value": 101.485897
+        },
+        "load_power_mw": {
+          "count": 727,
+          "min_value": 1.006343,
+          "max_value": 9.991861,
+          "mean_value": 5.63229,
+          "std_value": 2.765434
+        },
+        "load_power_factor": {
+          "count": 727,
+          "min_value": 0.800019,
+          "max_value": 0.979436,
+          "mean_value": 0.891625,
+          "std_value": 0.052627
+        },
+        "resistance_ohm_per_km": {
+          "count": 727,
+          "min_value": 0.304032,
+          "max_value": 0.33599,
+          "mean_value": 0.319886,
+          "std_value": 0.009331
+        },
+        "inductance_mh_per_km": {
+          "count": 727,
+          "min_value": 0.361071,
+          "max_value": 0.398896,
+          "mean_value": 0.380057,
+          "std_value": 0.011041
+        },
+        "capacitance_uf_per_km": {
+          "count": 727,
+          "min_value": 0.199501,
+          "max_value": 0.220497,
+          "mean_value": 0.209825,
+          "std_value": 0.006081
+        }
+      },
+      "healthy_count": 122,
+      "healthy_null_distance_verified": true,
+      "healthy_null_resistance_verified": true
+    }
+  },
+  "leakage_check_passed": true,
+  "balancing_reports": {
+    "train": {
+      "split_name": "train",
+      "strategy_applied": "none",
+      "balanced": false,
+      "counts_before": {
+        "HEALTHY": 890,
+        "LG": 898,
+        "LL": 897,
+        "LLG": 898,
+        "LLL": 896,
+        "HIGH_R": 900
+      },
+      "counts_after": {
+        "HEALTHY": 890,
+        "LG": 898,
+        "LL": 897,
+        "LLG": 898,
+        "LLL": 896,
+        "HIGH_R": 900
+      },
+      "total_before": 5379,
+      "total_after": 5379
+    },
+    "val": {
+      "split_name": "val",
+      "strategy_applied": "none",
+      "balanced": false,
+      "counts_before": {
+        "HEALTHY": 188,
+        "LG": 182,
+        "LL": 181,
+        "LLG": 180,
+        "LLL": 184,
+        "HIGH_R": 179
+      },
+      "counts_after": {
+        "HEALTHY": 188,
+        "LG": 182,
+        "LL": 181,
+        "LLG": 180,
+        "LLL": 184,
+        "HIGH_R": 179
+      },
+      "total_before": 1094,
+      "total_after": 1094
+    },
+    "test": {
+      "split_name": "test",
+      "strategy_applied": "none (test_set_protected)",
+      "balanced": false,
+      "counts_before": {
+        "HEALTHY": 122,
+        "LG": 120,
+        "LL": 122,
+        "LLG": 122,
+        "LLL": 120,
+        "HIGH_R": 121
+      },
+      "counts_after": {
+        "HEALTHY": 122,
+        "LG": 120,
+        "LL": 122,
+        "LLG": 122,
+        "LLL": 120,
+        "HIGH_R": 121
+      },
+      "total_before": 727,
+      "total_after": 727
+    }
+  },
+  "generation_config": {
+    "offline_config": {
+      "dataset": {
+        "output_root": "datasets",
+        "dataset_name": "underground_cable_fault_11kv",
+        "dataset_version": "v1.0.0",
+        "samples_per_class": 1200,
+        "random_seed": 42,
+        "batch_shard_size": 100,
+        "max_retries_per_sample": 2,
+        "workers": 0
+      },
+      "cable": {
+        "profile_name": "XLPE-11kV-Reference-10km",
+        "cable_type": "XLPE",
+        "length_km": 10.0,
+        "rated_voltage_kv": 11.0,
+        "nominal_frequency_hz": 50.0,
+        "resistance_ohm_per_km": 0.32,
+        "inductance_mh_per_km": 0.38,
+        "capacitance_uf_per_km": 0.21,
+        "conductance_s_per_km": 1e-06,
+        "zero_sequence_factor_r": 2.5,
+        "zero_sequence_factor_l": 2.5,
+        "zero_sequence_factor_c": 0.6
+      },
+      "simulation": {
+        "adapter": "auto",
+        "matlab_model_path": null,
+        "sampling_rate_hz": 50000.0,
+        "duration_sec": 0.2,
+        "pre_fault_duration_sec": 0.04,
+        "num_pi_sections": 20,
+        "measurement_end": "sending",
+        "high_r_nonlinear_arc": true
+      },
+      "sampling_bounds": {
+        "fault_location_km_range": [
+          0.1,
+          9.9
+        ],
+        "endpoint_margin_km": 0.01,
+        "standard_resistance_ohm_range": [
+          0.1,
+          99.9
+        ],
+        "high_r_threshold_ohm": 100.0,
+        "high_r_resistance_ohm_range": [
+          100.0,
+          1000.0
+        ],
+        "ground_resistance_ohm_range": [
+          0.1,
+          100.0
+        ],
+        "inception_angle_deg_range": [
+          0.0,
+          360.0
+        ],
+        "load_power_mw_range": [
+          1.0,
+          10.0
+        ],
+        "load_power_factor_range": [
+          0.8,
+          0.98
+        ],
+        "source_resistance_ohm_range": [
+          0.25,
+          1.0
+        ],
+        "source_inductance_mh_range": [
+          2.5,
+          8.0
+        ],
+        "cable_variation_enabled": true,
+        "cable_param_variation_pct": 0.05,
+        "measurement_noise_enabled": true,
+        "snr_db_range": [
+          28.0,
+          45.0
+        ]
+      },
+      "validation": {
+        "expected_sampling_rate_hz": 50000.0,
+        "expected_sequence_length": 10000,
+        "min_voltage_rms_v": 100.0,
+        "max_voltage_abs_v": 200000.0,
+        "min_current_rms_a": 0.1,
+        "max_current_abs_a": 500000.0,
+        "flatline_std_epsilon": 1e-06
+      },
+      "preprocessing": {
+        "filter_enabled": true,
+        "filter_type": "lowpass",
+        "cutoff_hz": 20000.0,
+        "window_size_samples": 2048,
+        "pre_event_samples": 512,
+        "segmentation_mode": "auto_onset",
+        "normalization_method": "z_score",
+        "train_ratio": 0.75,
+        "validation_ratio": 0.15,
+        "test_ratio": 0.1,
+        "group_by": "parameter_cluster"
+      }
+    },
+    "split_config": {
+      "train_ratio": 0.75,
+      "val_ratio": 0.15,
+      "test_ratio": 0.1,
+      "group_by": "parameter_cluster",
+      "distance_bin_km": 0.25,
+      "resistance_log_bin_width": 0.35,
+      "healthy_load_bin_mw": 2.0,
+      "healthy_angle_bin_deg": 45.0,
+      "random_seed": 42
+    },
+    "balancing_config": {
+      "strategy": "none",
+      "target_count_per_class": null,
+      "random_seed": 42,
+      "apply_to_splits": []
+    }
+  },
+  "created_at_utc": "2026-12-16T10:18:09.963890Z"
+}

@@ -1,0 +1,170 @@
+{
+  "dataset_name": "underground_cable_fault_11kv",
+  "dataset_version": "v1.0.0",
+  "config_sha256": "447f54290651bce05936b18167673586f58bc269c54e2ac6b57a17e809d910c8",
+  "random_seed": 42,
+  "high_r_threshold_ohm": 100.0,
+  "sampling_rate_hz": 50000.0,
+  "signal_duration_sec": 0.2,
+  "processed_window_samples": 2048,
+  "channels": [
+    "Va",
+    "Vb",
+    "Vc",
+    "Ia",
+    "Ib",
+    "Ic"
+  ],
+  "total_accepted_samples": 7200,
+  "class_distribution": {
+    "HEALTHY": 1200,
+    "LG": 1200,
+    "LL": 1200,
+    "LLG": 1200,
+    "LLL": 1200,
+    "HIGH_R": 1200
+  },
+  "split_sizes": {
+    "train": 5379,
+    "validation": 1094,
+    "test": 727
+  },
+  "class_distribution_by_split": {
+    "test": {
+      "HEALTHY": 122,
+      "LG": 120,
+      "LL": 122,
+      "LLG": 122,
+      "LLL": 120,
+      "HIGH_R": 121
+    },
+    "train": {
+      "HEALTHY": 890,
+      "LG": 898,
+      "LL": 897,
+      "LLG": 898,
+      "LLL": 896,
+      "HIGH_R": 900
+    },
+    "val": {
+      "HEALTHY": 188,
+      "LG": 182,
+      "LL": 181,
+      "LLG": 180,
+      "LLL": 184,
+      "HIGH_R": 179
+    }
+  },
+  "validation_summary": {
+    "validation_passed": true,
+    "accepted_samples": 7200,
+    "rejected_samples": 0,
+    "split_leakage_count": 0
+  },
+  "generated_at_utc": "2026-12-16T10:18:18.689512+00:00",
+  "config": {
+    "dataset": {
+      "output_root": "datasets",
+      "dataset_name": "underground_cable_fault_11kv",
+      "dataset_version": "v1.0.0",
+      "samples_per_class": 1200,
+      "random_seed": 42,
+      "batch_shard_size": 100,
+      "max_retries_per_sample": 2,
+      "workers": 0
+    },
+    "cable": {
+      "profile_name": "XLPE-11kV-Reference-10km",
+      "cable_type": "XLPE",
+      "length_km": 10.0,
+      "rated_voltage_kv": 11.0,
+      "nominal_frequency_hz": 50.0,
+      "resistance_ohm_per_km": 0.32,
+      "inductance_mh_per_km": 0.38,
+      "capacitance_uf_per_km": 0.21,
+      "conductance_s_per_km": 1e-06,
+      "zero_sequence_factor_r": 2.5,
+      "zero_sequence_factor_l": 2.5,
+      "zero_sequence_factor_c": 0.6
+    },
+    "simulation": {
+      "adapter": "auto",
+      "matlab_model_path": null,
+      "sampling_rate_hz": 50000.0,
+      "duration_sec": 0.2,
+      "pre_fault_duration_sec": 0.04,
+      "num_pi_sections": 20,
+      "measurement_end": "sending",
+      "high_r_nonlinear_arc": true
+    },
+    "sampling_bounds": {
+      "fault_location_km_range": [
+        0.1,
+        9.9
+      ],
+      "endpoint_margin_km": 0.01,
+      "standard_resistance_ohm_range": [
+        0.1,
+        99.9
+      ],
+      "high_r_threshold_ohm": 100.0,
+      "high_r_resistance_ohm_range": [
+        100.0,
+        1000.0
+      ],
+      "ground_resistance_ohm_range": [
+        0.1,
+        100.0
+      ],
+      "inception_angle_deg_range": [
+        0.0,
+        360.0
+      ],
+      "load_power_mw_range": [
+        1.0,
+        10.0
+      ],
+      "load_power_factor_range": [
+        0.8,
+        0.98
+      ],
+      "source_resistance_ohm_range": [
+        0.25,
+        1.0
+      ],
+      "source_inductance_mh_range": [
+        2.5,
+        8.0
+      ],
+      "cable_variation_enabled": true,
+      "cable_param_variation_pct": 0.05,
+      "measurement_noise_enabled": true,
+      "snr_db_range": [
+        28.0,
+        45.0
+      ]
+    },
+    "validation": {
+      "expected_sampling_rate_hz": 50000.0,
+      "expected_sequence_length": 10000,
+      "min_voltage_rms_v": 100.0,
+      "max_voltage_abs_v": 200000.0,
+      "min_current_rms_a": 0.1,
+      "max_current_abs_a": 500000.0,
+      "flatline_std_epsilon": 1e-06
+    },
+    "preprocessing": {
+      "filter_enabled": true,
+      "filter_type": "lowpass",
+      "cutoff_hz": 20000.0,
+      "window_size_samples": 2048,
+      "pre_event_samples": 512,
+      "segmentation_mode": "auto_onset",
+      "normalization_method": "z_score",
+      "train_ratio": 0.75,
+      "validation_ratio": 0.15,
+      "test_ratio": 0.1,
+      "group_by": "parameter_cluster"
+    }
+  }
+}
